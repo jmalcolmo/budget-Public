@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Budget Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.plaid.com/link/v2/stable/link-initialize.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <style>
+    :root {
+      --bg:           #d6d0c4;
+      --surface:      #e8e3d9;
+      --text-primary: #2a2520;
+      --text-muted:   #7a7068;
+      --yarn-ochre:   #b8a058;
+      --yarn-sage:    #7a9068;
+      --yarn-rust:    #a05838;
+      --yarn-slate:   #587888;
+      --yarn-mauve:   #886878;
+      --yarn-bark:    #483828;
+      --yarn-moss:    #607050;
+      --yarn-clay:    #987860;
+      --positive:     #5a7a50;
+      --negative:     #8a4838;
+      --warning:      #9a8040;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: 'Crimson Pro', serif;
+      height: 100vh;
+      overflow: hidden;
+      padding: 16px 24px;
+    }
+
+    #dashboard {
+      height: calc(100vh - 32px);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    /* ── Tabs ──────────────────────────────────────────────── */
+    .tabs { display: flex; gap: 0; margin-bottom: 12px; flex-shrink: 0; }
+
+    .tab {
+      font-family: 'Crimson Pro', serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 0;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      user-select: none;
+      position: relative;
+    }
+
+    .tab:nth-child(1) { width: 130px; }
+    .tab:nth-child(2) { width: 150px; }
+    .tab:nth-child(3) { width: 140px; }
+
+    .tab::after {
+      content: '';
+      display: block;
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .tab:nth-child(1)::after { background: var(--yarn-ochre); }
+    .tab:nth-child(2)::after { background: var(--yarn-rust); }
+    .tab:nth-child(3)::after { background: var(--yarn-slate); }
+
+    .tab.active { color: var(--text-primary); }
+    .tab.active::after { height: 3px; box-shadow: 0 -1px 0 0 currentColor inset; }
+    .tab.active:nth-child(1) { border: 2px solid var(--yarn-ochre); border-bottom: none; padding: 6px 16px; }
+    .tab.active:nth-child(2) { border: 2px solid var(--yarn-rust);  border-bottom: none; padding: 6px 16px; }
+    .tab.active:nth-child(3) { border: 2px solid var(--yarn-slate); border-bottom: none; padding: 6px 16px; }
+    .tab.active::after { display: none; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+
+    /* ── Dashboard Grid ────────────────────────────────────── */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: auto 1fr auto;
+      gap: 16px;
+      align-items: start;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* ── Card Base ─────────────────────────────────────────── */
+    .card {
+      background: var(--surface);
+      border-radius: 2px;
+      padding: 12px 16px;
+      box-shadow: 4px 4px 0px rgba(0,0,0,0.15);
+    }
+
+    .card-title {
+      font-family: 'Crimson Pro', serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    hr.card-divider {
+      border: none;
+      border-top: 1px solid rgba(0,0,0,0.11);
+      margin-bottom: 10px;
+    }
+
+    /* ── Card Placement & Borders ──────────────────────────── */
+    .card-balance  { grid-column: span 2; border: 5px solid var(--yarn-ochre); transform: rotate(-0.3deg); }
+    .card-saved    { grid-column: span 2; border: 5px solid var(--yarn-moss);  transform: rotate(0.4deg);  }
+    .card-upcoming { grid-column: span 2; border: 5px solid var(--yarn-slate); transform: rotate(-0.6deg); }
+    .card-txns     { grid-column: span 3; border: 5px solid var(--yarn-sage);  transform: rotate(0.2deg);  align-self: stretch; display: flex; flex-direction: column; }
+    .card-cats     { grid-column: span 3; border: 5px solid var(--yarn-mauve); transform: rotate(-0.4deg); align-self: stretch; display: flex; flex-direction: column; }
+    .card-trend    { grid-column: span 4; border: 5px solid var(--yarn-bark);  transform: rotate(0.3deg);  }
+    .card-estimate { grid-column: span 2; border: 5px solid var(--yarn-clay);  transform: rotate(-0.5deg); }
+
+    /* ── Typography helpers ────────────────────────────────── */
+    .mono    { font-family: 'DM Mono', monospace; }
+    .muted   { color: var(--text-muted); }
+    .pos     { color: var(--positive); }
+    .neg     { color: var(--negative); }
+    .warn    { color: var(--warning); }
+
+    /* ── Balance Card ──────────────────────────────────────── */
+    .balance-amount {
+      font-family: 'DM Mono', monospace;
+      font-size: 36px;
+      font-weight: 500;
+      line-height: 1.1;
+      margin: 4px 0 3px;
+    }
+
+    .balance-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .sparkline-wrap { margin: 6px 0 6px; }
+    canvas.sparkline { width: 100%; height: 24px; display: block; }
+
+    .balance-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    .refresh-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Crimson Pro', serif;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      padding: 0;
+    }
+    .refresh-btn:hover { color: var(--text-primary); }
+
+    /* ── Balance Inner Layout ──────────────────────────────── */
+    .balance-body  { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 4px; }
+    .balance-left  { flex: 1; min-width: 0; }
+    .balance-right { border-left: 1px solid rgba(0,0,0,0.1); padding-left: 12px; flex-shrink: 0; }
+    .week-mini     { display: flex; gap: 12px; }
+    .week-range-label { font-size: 10px; color: var(--text-muted); font-family: 'Crimson Pro', serif; letter-spacing: 0.05em; margin-top: 4px; }
+
+    /* ── Week Stats (shared, also used inline in balance) ───── */
+    .week-stat-label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+    .week-stat-amount {
+      font-family: 'DM Mono', monospace;
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1;
+    }
+    .week-stat-count { font-size: 10px; color: var(--text-muted); margin-top: 4px; }
+
+    /* ── Money Saved Card ──────────────────────────────────── */
+    .saved-amount {
+      font-family: 'DM Mono', monospace;
+      font-size: 32px;
+      font-weight: 500;
+      color: var(--positive);
+      line-height: 1.1;
+      margin: 4px 0 2px;
+    }
+    .saved-sub    { font-size: 11px; color: var(--text-muted); }
+    .saved-detail { margin-top: 10px; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--text-muted); line-height: 1.9; }
+
+    /* ── Upcoming Card ─────────────────────────────────────── */
+    .upcoming-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      font-size: 12px;
+    }
+    .upcoming-item:last-of-type { border-bottom: none; }
+
+    .upcoming-left { display: flex; align-items: flex-start; gap: 8px; }
+
+    .upcoming-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .upcoming-dot.soon { background: var(--warning); }
+
+    .upcoming-merchant { font-family: 'DM Mono', monospace; font-size: 12px; }
+    .upcoming-date { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+    .upcoming-amount { font-family: 'DM Mono', monospace; font-size: 12px; }
+
+    .upcoming-total {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(0,0,0,0.12);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ── Transaction Card (Overview) ───────────────────────── */
+    .txn-inner-tabs { display: flex; gap: 14px; margin-bottom: 10px; }
+
+    .txn-inner-tab {
+      font-family: 'Crimson Pro', serif;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .txn-inner-tab.active { color: var(--text-primary); border-bottom-color: var(--yarn-sage); }
+
+    .txn-search {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid rgba(0,0,0,0.14);
+      border-radius: 2px;
+      padding: 5px 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      outline: none;
+    }
+
+    .txn-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .txn-row {
+      display: grid;
+      grid-template-columns: 52px 1fr 90px 80px;
+      padding: 5px 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      gap: 8px;
+      align-items: center;
+    }
+    .txn-row:nth-child(odd) { background: rgba(0,0,0,0.03); }
+
+    .txn-date { color: var(--text-muted); }
+    .txn-merchant { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .txn-cat { color: var(--text-muted); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .txn-amt { text-align: right; }
+
+    /* ── Category Card ─────────────────────────────────────── */
+    .cat-bar { margin-bottom: 9px; }
+    .cat-bar-hd {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      margin-bottom: 3px;
+    }
+    .cat-bar-name { font-family: 'Crimson Pro', serif; }
+    .cat-bar-right { font-family: 'DM Mono', monospace; }
+    .cat-bar-pct { color: var(--text-muted); font-size: 10px; margin-left: 5px; }
+    .cat-bar-track { height: 9px; background: rgba(0,0,0,0.08); border-radius: 1px; overflow: hidden; }
+    .cat-bar-fill  { height: 100%; border-radius: 1px; }
+
+    #cats-list { flex: 1; min-height: 0; overflow-y: auto; }
+
+    /* ── Trend Card ────────────────────────────────────────── */
+    .trend-wrap { position: relative; height: 110px; }
+
+    /* ── Estimate Card ─────────────────────────────────────── */
+    .est-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+      font-size: 12px;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .est-line:last-of-type { border-bottom: none; }
+    .est-label { color: var(--text-muted); }
+    .est-val { font-family: 'DM Mono', monospace; }
+    .est-total {
+      margin-top: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    /* ── Transactions Tab (full page) ──────────────────────── */
+    .txn-page {
+      background: var(--surface);
+      border: 5px solid var(--yarn-sage);
+      border-radius: 2px;
+      padding: 20px 22px;
+      box-shadow: 4px 4px 0px rgba(0,0,0,0.15);
+      transform: rotate(0.1deg);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .txn-page-search {
+      width: 320px;
+      background: var(--bg);
+      border: 1px solid rgba(0,0,0,0.14);
+      border-radius: 2px;
+      padding: 7px 12px;
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      outline: none;
+    }
+
+    .txn-page-list { flex: 1; min-height: 0; overflow-y: auto; }
+
+    .txn-page-row {
+      display: grid;
+      grid-template-columns: 90px 1fr 150px 100px;
+      padding: 6px 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      gap: 10px;
+      align-items: center;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .txn-page-row:nth-child(odd) { background: rgba(0,0,0,0.025); }
+    .txn-page-row.hdr {
+      font-family: 'Crimson Pro', serif;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(0,0,0,0.15);
+      background: none;
+    }
+
+    /* ── Subscriptions Tab ─────────────────────────────────── */
+    .subs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .sub-card {
+      background: var(--surface);
+      border-radius: 2px;
+      padding: 14px 16px;
+      box-shadow: 4px 4px 0px rgba(0,0,0,0.12);
+    }
+
+    .sub-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 2px;
+      font-size: 10px;
+      font-family: 'Crimson Pro', serif;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .sub-badge.soon { background: rgba(154,128,64,.2); color: var(--warning); }
+    .sub-badge.high { background: rgba(90,122,80,.2);  color: var(--positive); }
+    .sub-badge.low  { background: rgba(0,0,0,.08);     color: var(--text-muted); }
+
+    .sub-merchant { font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .sub-amount   { font-family: 'DM Mono', monospace; font-size: 26px; font-weight: 500; margin-bottom: 8px; }
+    .sub-meta     { font-size: 11px; color: var(--text-muted); line-height: 1.7; }
+
+    /* ── Setup Screen ──────────────────────────────────────── */
+    #setup-screen {
+      height: calc(100vh - 32px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .setup-card {
+      background: var(--surface);
+      border: 5px solid var(--yarn-ochre);
+      border-radius: 2px;
+      padding: 52px 60px;
+      box-shadow: 6px 6px 0px rgba(0,0,0,0.18);
+      transform: rotate(-0.4deg);
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .setup-title    { font-size: 26px; font-weight: 600; margin-bottom: 10px; }
+    .setup-subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 32px; line-height: 1.6; }
+
+    .setup-btn {
+      font-family: 'Crimson Pro', serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--yarn-ochre);
+      color: var(--surface);
+      border: none;
+      padding: 12px 30px;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+    .setup-btn:hover { background: var(--text-primary); }
+
+    /* ── Misc ──────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.18); border-radius: 3px; }
+
+    .empty { color: var(--text-muted); font-size: 12px; font-family: 'DM Mono', monospace; }
+    .err   { color: var(--negative);   font-size: 12px; font-family: 'DM Mono', monospace; }
+  </style>
+</head>
+<body>
+
+<!-- ── Setup Screen ──────────────────────────────────────────── -->
+<div id="setup-screen" style="display:none;">
+  <div class="setup-card">
+    <div class="setup-title">Budget Dashboard</div>
+    <div class="setup-subtitle">Connect your bank account once and your data stays on your machine. No cloud. No tracking.</div>
+    <button class="setup-btn" id="connect-btn">Connect Your Bank</button>
+    <div id="setup-err" class="err" style="margin-top:16px;"></div>
+  </div>
+</div>
+
+<!-- ── Dashboard ─────────────────────────────────────────────── -->
+<div id="dashboard" style="display:none;">
+  <div class="tabs">
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="transactions">Transactions</button>
+    <button class="tab" data-tab="subscriptions">Subscriptions</button>
+  </div>
+
+  <!-- Overview -->
+  <div class="tab-panel active" id="tab-overview">
+    <div class="dashboard-grid">
+
+      <!-- Card 1 — Balance + This Week -->
+      <div class="card card-balance">
+        <div class="card-title">Account Balance</div>
+        <hr class="card-divider">
+        <div class="balance-body">
+          <div class="balance-left">
+            <div class="balance-amount" id="balance-amount">—</div>
+            <div class="balance-sub" id="balance-name">—</div>
+            <div class="sparkline-wrap">
+              <canvas class="sparkline" id="sparkline"></canvas>
+            </div>
+          </div>
+          <div class="balance-right">
+            <div class="week-mini">
+              <div>
+                <div class="week-stat-label">Spent</div>
+                <div class="week-stat-amount neg" id="week-spent">—</div>
+                <div class="week-stat-count" id="week-spent-ct">—</div>
+              </div>
+              <div>
+                <div class="week-stat-label">Received</div>
+                <div class="week-stat-amount pos" id="week-recv">—</div>
+                <div class="week-stat-count" id="week-recv-ct">—</div>
+              </div>
+            </div>
+            <div class="week-range-label">this week</div>
+          </div>
+        </div>
+        <div class="balance-footer">
+          <span class="balance-sub" id="last-synced">—</span>
+          <button class="refresh-btn" id="refresh-btn">↻ refresh</button>
+        </div>
+      </div>
+
+      <!-- Card 2 — Upcoming -->
+      <div class="card card-upcoming">
+        <div class="card-title">Upcoming Payments</div>
+        <hr class="card-divider">
+        <div id="upcoming-list"><span class="empty">Detecting...</span></div>
+        <div class="upcoming-total" id="upcoming-total"></div>
+      </div>
+
+      <!-- Card 3 — Money Saved -->
+      <div class="card card-saved">
+        <div class="card-title">Money Saved</div>
+        <hr class="card-divider">
+        <div class="saved-amount" id="saved-amount">—</div>
+        <div class="saved-sub">net saved to savings</div>
+        <div class="saved-detail" id="saved-detail"></div>
+      </div>
+
+      <!-- Card 4 — Transactions -->
+      <div class="card card-txns">
+        <div class="card-title">Transactions</div>
+        <hr class="card-divider">
+        <div class="txn-inner-tabs">
+          <button class="txn-inner-tab active" data-month="0">This Month</button>
+          <button class="txn-inner-tab" data-month="1">Last Month</button>
+        </div>
+        <input class="txn-search" id="card-txn-search" placeholder="Search..." type="text">
+        <div class="txn-list" id="card-txn-list"></div>
+      </div>
+
+      <!-- Card 5 — Categories -->
+      <div class="card card-cats">
+        <div class="card-title">Spending by Category</div>
+        <hr class="card-divider">
+        <div id="cats-list"></div>
+      </div>
+
+      <!-- Card 6 — Trend -->
+      <div class="card card-trend">
+        <div class="card-title">Monthly Trend</div>
+        <hr class="card-divider">
+        <div class="trend-wrap">
+          <canvas id="trend-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Card 7 — Estimate -->
+      <div class="card card-estimate">
+        <div class="card-title">Monthly Estimate</div>
+        <hr class="card-divider">
+        <div id="est-lines"></div>
+        <div class="est-total" id="est-total">—</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Transactions Tab -->
+  <div class="tab-panel" id="tab-transactions">
+    <div class="txn-page">
+      <div class="card-title" style="font-size:14px; margin-bottom:14px;">All Transactions — This Month</div>
+      <input class="txn-page-search" id="page-txn-search" placeholder="Search transactions..." type="text">
+      <div class="txn-page-row hdr">
+        <span>Date</span><span>Merchant</span><span>Category</span><span style="text-align:right;">Amount</span>
+      </div>
+      <div class="txn-page-list" id="page-txn-list"></div>
+    </div>
+  </div>
+
+  <!-- Subscriptions Tab -->
+  <div class="tab-panel" id="tab-subscriptions">
+    <div style="margin-bottom:18px;">
+      <div class="card-title" style="font-size:14px; letter-spacing:.08em;">Detected Recurring Payments</div>
+    </div>
+    <div class="subs-grid" id="subs-grid"></div>
+  </div>
+</div>
+
+<script>
+  const API = 'http://localhost:3001/api';
+  let allTxns = [];
+  let recurring = [];
+  let trendChart = null;
+
+  // ── Utilities ────────────────────────────────────────────────
+
+  const fmt = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n);
+
+  function fmtDate(str) {
+    return new Date(str + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  }
+
+  function fmtShort(str) {
+    const d = new Date(str + 'T12:00:00');
+    return `${d.getMonth()+1}/${d.getDate()}`;
+  }
+
+  function txnDate(t) { return new Date(t.date + 'T12:00:00'); }
+
+  function monthStart(offset = 0) {
+    const d = new Date();
+    d.setDate(1); d.setHours(0,0,0,0);
+    d.setMonth(d.getMonth() - offset);
+    return d;
+  }
+
+  function monthEnd(offset = 0) {
+    const d = monthStart(offset);
+    d.setMonth(d.getMonth() + 1);
+    d.setDate(0);
+    return d;
+  }
+
+  function weekStart() {
+    const d = new Date(); d.setHours(0,0,0,0);
+    d.setDate(d.getDate() - d.getDay());
+    return d;
+  }
+
+  function toDateStr(d) { return d.toISOString().split('T')[0]; }
+
+  // ── Subscription Detection ───────────────────────────────────
+
+  function normName(s) {
+    return (s || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function detectRecurring(txns) {
+    const expenses = txns.filter(t => t.amount > 0);
+    const groups = {};
+    for (const t of expenses) {
+      const key = normName(t.merchant_name || t.name);
+      if (!key) continue;
+      (groups[key] = groups[key] || []).push(t);
+    }
+
+    const results = [];
+    for (const [key, items] of Object.entries(groups)) {
+      if (items.length < 2) continue;
+      items.sort((a, b) => a.date.localeCompare(b.date));
+
+      const intervals = [];
+      for (let i = 1; i < items.length; i++) {
+        const ms = txnDate(items[i]) - txnDate(items[i-1]);
+        intervals.push(ms / 86400000);
+      }
+      const avg = intervals.reduce((s,v) => s+v, 0) / intervals.length;
+      const sd  = Math.sqrt(intervals.reduce((s,v) => s + (v-avg)**2, 0) / intervals.length);
+      if (sd > 5) continue;
+
+      const amounts = items.map(t => t.amount);
+      const avgAmt  = amounts.reduce((s,v) => s+v, 0) / amounts.length;
+      const maxDev  = Math.max(...amounts.map(a => Math.abs(a - avgAmt) / avgAmt));
+
+      const last = items[items.length - 1];
+      const nextD = new Date(txnDate(last).getTime() + avg * 86400000);
+      const today = new Date(); today.setHours(0,0,0,0);
+      const daysUntil = Math.round((nextD - today) / 86400000);
+
+      results.push({
+        merchant: last.merchant_name || last.name,
+        normKey:  key,
+        amount:   avgAmt,
+        interval: avg < 10 ? 'weekly' : avg < 20 ? 'biweekly' : 'monthly',
+        lastCharged: last.date,
+        nextExpected: toDateStr(nextD),
+        daysUntil,
+        confidence: items.length >= 3 && maxDev < 0.1 ? 'high' : 'low',
+        dataPoints: items.length,
+      });
+    }
+
+    results.sort((a, b) => a.daysUntil - b.daysUntil);
+    return results;
+  }
+
+  // ── Renderers ────────────────────────────────────────────────
+
+  function renderBalance(accounts) {
+    if (!accounts?.length) return;
+    const a = accounts[0];
+    const bal = a.balances.available ?? a.balances.current ?? 0;
+    document.getElementById('balance-amount').textContent = fmt(bal);
+    document.getElementById('balance-name').textContent =
+      `${a.official_name || a.name}${a.mask ? ' ···' + a.mask : ''}`;
+  }
+
+  function renderLastSynced(iso) {
+    const el = document.getElementById('last-synced');
+    if (!iso) { el.textContent = 'never synced'; return; }
+    const mins = Math.round((Date.now() - new Date(iso)) / 60000);
+    el.textContent = mins < 1 ? 'as of just now'
+      : mins < 60 ? `as of ${mins}m ago`
+      : `as of ${Math.round(mins/60)}h ago`;
+  }
+
+  function renderSparkline(txns) {
+    const canvas = document.getElementById('sparkline');
+    const ctx = canvas.getContext('2d');
+    canvas.width  = canvas.offsetWidth || 280;
+    canvas.height = 36;
+
+    const today = new Date(); today.setHours(0,0,0,0);
+    const days = Array.from({length: 7}, (_, i) => {
+      const d = new Date(today); d.setDate(d.getDate() - (6-i));
+      return toDateStr(d);
+    });
+
+    let running = 0;
+    const pts = days.map(day => {
+      running += txns.filter(t => t.date === day).reduce((s,t) => s + t.amount, 0);
+      return running;
+    });
+
+    const w = canvas.width, h = canvas.height;
+    const min = Math.min(...pts), max = Math.max(...pts);
+    const range = max - min || 1;
+    const x = i => (i / (pts.length - 1)) * w;
+    const y = v => h - ((v - min) / range) * (h - 8) - 4;
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.strokeStyle = '#b8a058';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    pts.forEach((p, i) => i === 0 ? ctx.moveTo(x(i), y(p)) : ctx.lineTo(x(i), y(p)));
+    ctx.stroke();
+  }
+
+  function renderWeek(txns) {
+    const since = weekStart();
+    const week  = txns.filter(t => txnDate(t) >= since);
+    const spent = week.filter(t => t.amount > 0);
+    const recv  = week.filter(t => t.amount < 0);
+    document.getElementById('week-spent').textContent = fmt(spent.reduce((s,t) => s+t.amount, 0));
+    document.getElementById('week-recv').textContent  = fmt(Math.abs(recv.reduce((s,t) => s+t.amount, 0)));
+    document.getElementById('week-spent-ct').textContent = `${spent.length} transaction${spent.length !== 1 ? 's' : ''}`;
+    document.getElementById('week-recv-ct').textContent  = `${recv.length} transaction${recv.length !== 1 ? 's' : ''}`;
+  }
+
+  function renderUpcoming(rec) {
+    const list = document.getElementById('upcoming-list');
+    const shown = rec.filter(r => r.daysUntil <= 30).slice(0, 5);
+
+    if (!shown.length) {
+      list.innerHTML = '<span class="empty">No upcoming charges detected</span>';
+      document.getElementById('upcoming-total').textContent = '';
+      return;
+    }
+
+    list.innerHTML = shown.map(r => {
+      const soon = r.daysUntil <= 7;
+      const label = r.daysUntil < 0 ? 'Overdue'
+        : r.daysUntil === 0 ? 'Due today'
+        : r.daysUntil === 1 ? 'Tomorrow'
+        : fmtDate(r.nextExpected);
+      return `<div class="upcoming-item">
+        <div class="upcoming-left">
+          <div class="upcoming-dot ${soon ? 'soon' : ''}"></div>
+          <div>
+            <div class="upcoming-merchant">${r.merchant}</div>
+            <div class="upcoming-date">${label}</div>
+          </div>
+        </div>
+        <span class="upcoming-amount">${fmt(r.amount)}</span>
+      </div>`;
+    }).join('');
+
+    const monthDue = rec
+      .filter(r => r.daysUntil >= 0 && r.daysUntil <= 31)
+      .reduce((s,r) => s + r.amount, 0);
+    document.getElementById('upcoming-total').textContent = `~${fmt(monthDue)} due this month`;
+  }
+
+  // Card-4 transaction list state
+  let cardTxnMonth = 0;
+  let cardTxnFilter = '';
+
+  function renderCardTxns() {
+    const start = monthStart(cardTxnMonth);
+    const end   = monthEnd(cardTxnMonth);
+    const f = cardTxnFilter.toLowerCase();
+    const rows = allTxns
+      .filter(t => {
+        const d = txnDate(t);
+        return d >= start && d <= end;
+      })
+      .filter(t => {
+        if (!f) return true;
+        return (t.merchant_name || t.name || '').toLowerCase().includes(f)
+          || (t.personal_finance_category?.primary || '').toLowerCase().includes(f);
+      })
+      .sort((a, b) => b.date.localeCompare(a.date));
+
+    document.getElementById('card-txn-list').innerHTML = rows.map(t => {
+      const cls  = t.amount < 0 ? 'pos' : 'neg';
+      const sign = t.amount < 0 ? '+' : '-';
+      const cat  = (t.personal_finance_category?.primary || '').replace(/_/g, ' ');
+      return `<div class="txn-row">
+        <span class="txn-date">${fmtShort(t.date)}</span>
+        <span class="txn-merchant">${t.merchant_name || t.name}</span>
+        <span class="txn-cat">${cat}</span>
+        <span class="txn-amt ${cls}">${sign}${fmt(Math.abs(t.amount))}</span>
+      </div>`;
+    }).join('');
+  }
+
+  function renderCategories(txns) {
+    const start = monthStart(0);
+    const cats  = {};
+    txns.filter(t => txnDate(t) >= start && t.amount > 0).forEach(t => {
+      const c = (t.personal_finance_category?.primary || 'OTHER').replace(/_/g, ' ');
+      cats[c] = (cats[c] || 0) + t.amount;
+    });
+
+    const sorted = Object.entries(cats).sort((a,b) => b[1]-a[1]).slice(0, 8);
+    const total  = sorted.reduce((s,[,v]) => s+v, 0) || 1;
+    const maxVal = sorted[0]?.[1] || 1;
+    const yarns  = ['--yarn-ochre','--yarn-sage','--yarn-rust','--yarn-slate',
+                    '--yarn-mauve','--yarn-bark','--yarn-moss','--yarn-clay'];
+
+    document.getElementById('cats-list').innerHTML = sorted.map(([name, val], i) => `
+      <div class="cat-bar">
+        <div class="cat-bar-hd">
+          <span class="cat-bar-name">${name}</span>
+          <span class="cat-bar-right">${fmt(val)}<span class="cat-bar-pct">${Math.round(val/total*100)}%</span></span>
+        </div>
+        <div class="cat-bar-track">
+          <div class="cat-bar-fill" style="width:${val/maxVal*100}%; background:var(${yarns[i]});"></div>
+        </div>
+      </div>`).join('');
+  }
+
+  function renderTrend(txns) {
+    const months = Array.from({length: 6}, (_, i) => {
+      const offset = 5 - i;
+      const start  = monthStart(offset);
+      const end    = monthEnd(offset);
+      const label  = start.toLocaleDateString('en-US', { month: 'short' });
+      const total  = txns.filter(t => {
+        const d = txnDate(t);
+        return d >= start && d <= end && t.amount > 0;
+      }).reduce((s,t) => s + t.amount, 0);
+      return { label, total };
+    });
+
+    if (trendChart) trendChart.destroy();
+    trendChart = new Chart(document.getElementById('trend-chart'), {
+      type: 'line',
+      data: {
+        labels: months.map(m => m.label),
+        datasets: [{
+          data: months.map(m => m.total),
+          borderColor: '#587888',
+          borderWidth: 2,
+          pointRadius: 3,
+          pointBackgroundColor: '#587888',
+          tension: 0.3,
+          fill: false,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        plugins: { legend: { display: false }, tooltip: { enabled: false } },
+        scales: {
+          y: {
+            grid: { color: 'rgba(0,0,0,0.06)' },
+            ticks: {
+              font: { family: 'DM Mono', size: 10 },
+              color: '#7a7068',
+              callback: v => '$' + Math.round(v),
+            },
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { family: 'DM Mono', size: 10 }, color: '#7a7068' },
+          },
+        },
+      },
+    });
+  }
+
+  function renderEstimate(txns, rec) {
+    const today = new Date(); today.setHours(0,0,0,0);
+    const start = monthStart(0);
+    const daysInMonth  = new Date(today.getFullYear(), today.getMonth()+1, 0).getDate();
+    const daysRemaining = daysInMonth - today.getDate();
+
+    const actualSoFar = txns
+      .filter(t => txnDate(t) >= start && t.amount > 0)
+      .reduce((s,t) => s + t.amount, 0);
+
+    const remainingRec = rec
+      .filter(r => r.daysUntil > 0 && r.daysUntil <= daysRemaining)
+      .reduce((s,r) => s + r.amount, 0);
+
+    const recKeys = new Set(rec.map(r => r.normKey));
+    const variableTxns = txns.filter(t => {
+      const d = txnDate(t);
+      return d >= monthStart(3) && t.amount > 0 && !recKeys.has(normName(t.merchant_name || t.name));
+    });
+    const avgDaily = variableTxns.reduce((s,t) => s+t.amount, 0) / 90;
+    const projVar  = avgDaily * daysRemaining;
+    const total    = actualSoFar + remainingRec + projVar;
+
+    document.getElementById('est-lines').innerHTML = `
+      <div class="est-line">
+        <span class="est-label">Actual so far</span>
+        <span class="est-val">${fmt(actualSoFar)}</span>
+      </div>
+      <div class="est-line">
+        <span class="est-label">Remaining recurring</span>
+        <span class="est-val">${fmt(remainingRec)}</span>
+      </div>
+      <div class="est-line">
+        <span class="est-label">${daysRemaining}d × ${fmt(avgDaily)}/day variable</span>
+        <span class="est-val">${fmt(projVar)}</span>
+      </div>`;
+    document.getElementById('est-total').textContent = fmt(total);
+  }
+
+  function renderPageTxns(filter) {
+    const f = (filter || '').toLowerCase();
+    const rows = allTxns
+      .filter(t => txnDate(t) >= monthStart(0))
+      .filter(t => !f
+        || (t.merchant_name || t.name || '').toLowerCase().includes(f)
+        || (t.personal_finance_category?.primary || '').toLowerCase().includes(f))
+      .sort((a, b) => b.date.localeCompare(a.date));
+
+    document.getElementById('page-txn-list').innerHTML = rows.map(t => {
+      const cls  = t.amount < 0 ? 'pos' : 'neg';
+      const sign = t.amount < 0 ? '+' : '-';
+      const cat  = (t.personal_finance_category?.primary || '').replace(/_/g, ' ');
+      return `<div class="txn-page-row">
+        <span>${fmtDate(t.date)}</span>
+        <span>${t.merchant_name || t.name}</span>
+        <span style="color:var(--text-muted); font-size:11px;">${cat}</span>
+        <span class="${cls}" style="text-align:right;">${sign}${fmt(Math.abs(t.amount))}</span>
+      </div>`;
+    }).join('');
+  }
+
+  function renderSubs(rec) {
+    const yarns = ['--yarn-ochre','--yarn-rust','--yarn-slate','--yarn-sage',
+                   '--yarn-mauve','--yarn-bark','--yarn-moss','--yarn-clay'];
+
+    if (!rec.length) {
+      document.getElementById('subs-grid').innerHTML =
+        '<span class="empty">No recurring payments detected yet. More transaction history helps.</span>';
+      return;
+    }
+
+    document.getElementById('subs-grid').innerHTML = rec.map((r, i) => {
+      const soon    = r.daysUntil >= 0 && r.daysUntil <= 7;
+      const overdue = r.daysUntil < 0;
+      const badgeCls  = (soon || overdue) ? 'soon' : r.confidence;
+      const badgeTxt  = overdue ? 'overdue' : soon ? 'due soon' : r.confidence;
+      const dateLabel = overdue ? `${Math.abs(r.daysUntil)}d overdue`
+        : r.daysUntil === 0 ? 'Due today'
+        : r.daysUntil === 1 ? 'Due tomorrow'
+        : `Due ${fmtDate(r.nextExpected)}`;
+      const rot = i % 2 === 0 ? '-0.3deg' : '0.3deg';
+
+      return `<div class="sub-card" style="border: 4px solid var(${yarns[i % yarns.length]}); transform: rotate(${rot});">
+        <span class="sub-badge ${badgeCls}">${badgeTxt}</span>
+        <div class="sub-merchant">${r.merchant}</div>
+        <div class="sub-amount">${fmt(r.amount)}</div>
+        <div class="sub-meta">
+          ${r.interval} · ${dateLabel}<br>
+          Last charged ${fmtDate(r.lastCharged)}<br>
+          ${r.dataPoints} data point${r.dataPoints !== 1 ? 's' : ''}
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderSavings(txns) {
+    const isSavings = t => {
+      const name   = (t.merchant_name || t.name || '').toLowerCase();
+      const detail = (t.personal_finance_category?.detailed || '').toLowerCase();
+      const primary = (t.personal_finance_category?.primary || '');
+      return name.includes('sav') || detail.includes('sav') ||
+        (primary === 'TRANSFER_OUT' && detail.includes('account'));
+    };
+
+    const deposited = txns.filter(t => t.amount > 0 && isSavings(t));
+    const withdrawn = txns.filter(t => t.amount < 0 && isSavings(t));
+
+    const totalDeposited = deposited.reduce((s, t) => s + t.amount, 0);
+    const totalWithdrawn = Math.abs(withdrawn.reduce((s, t) => s + t.amount, 0));
+    const net = totalDeposited - totalWithdrawn;
+
+    const thisMonthDep = deposited
+      .filter(t => txnDate(t) >= monthStart(0))
+      .reduce((s, t) => s + t.amount, 0);
+
+    const amtEl = document.getElementById('saved-amount');
+    amtEl.textContent = fmt(Math.abs(net));
+    amtEl.style.color = net >= 0 ? 'var(--positive)' : 'var(--negative)';
+
+    const detEl = document.getElementById('saved-detail');
+    if (totalDeposited === 0) {
+      detEl.innerHTML = 'no savings transfers detected';
+    } else {
+      detEl.innerHTML =
+        `+${fmt(totalDeposited)} total deposited` +
+        (totalWithdrawn > 0 ? `<br>−${fmt(totalWithdrawn)} withdrawn` : '') +
+        `<br>+${fmt(thisMonthDep)} this month`;
+    }
+  }
+
+  function renderAll(data) {
+    allTxns   = data.transactions || [];
+    recurring = detectRecurring(allTxns);
+
+    if (data.accounts) renderBalance(data.accounts);
+    renderLastSynced(data.lastSynced);
+    renderWeek(allTxns);
+    renderUpcoming(recurring);
+    renderSavings(allTxns);
+    renderCardTxns();
+    renderCategories(allTxns);
+    renderTrend(allTxns);
+    renderEstimate(allTxns, recurring);
+    renderPageTxns('');
+    renderSubs(recurring);
+    if (allTxns.length) setTimeout(() => renderSparkline(allTxns), 50);
+  }
+
+  // ── API ──────────────────────────────────────────────────────
+
+  async function getCached() {
+    try { return await (await fetch(`${API}/cached`)).json(); }
+    catch { return {}; }
+  }
+
+  async function getBalance() {
+    try {
+      const { accounts } = await (await fetch(`${API}/balance`)).json();
+      if (accounts) renderBalance(accounts);
+    } catch { /* offline — cached balance shown */ }
+  }
+
+  async function syncData() {
+    const btn = document.getElementById('refresh-btn');
+    btn.textContent = '↻ syncing...';
+    btn.disabled = true;
+    try {
+      const data = await (await fetch(`${API}/transactions`)).json();
+      if (data.transactions) {
+        renderAll({ transactions: data.transactions, lastSynced: data.lastSynced });
+        await getBalance();
+      }
+    } catch { /* keep showing cached */ }
+    btn.textContent = '↻ refresh';
+    btn.disabled = false;
+  }
+
+  // ── Init ─────────────────────────────────────────────────────
+
+  async function init() {
+    let connected = false;
+    try {
+      const status = await (await fetch(`${API}/status`)).json();
+      connected = status.connected;
+    } catch { /* backend offline */ }
+
+    if (!connected) {
+      const cached = await getCached();
+      if (cached.transactions?.length) {
+        document.getElementById('dashboard').style.display = 'flex';
+        renderAll(cached);
+      } else {
+        document.getElementById('setup-screen').style.display = 'flex';
+      }
+      return;
+    }
+
+    document.getElementById('dashboard').style.display = 'flex';
+
+    // Show cached data — balance is only fetched on manual refresh to avoid rate limits
+    const cached = await getCached();
+    if (cached.transactions) renderAll(cached);
+  }
+
+  // ── Events ───────────────────────────────────────────────────
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.txn-inner-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.txn-inner-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      cardTxnMonth = parseInt(tab.dataset.month, 10);
+      renderCardTxns();
+    });
+  });
+
+  document.getElementById('card-txn-search').addEventListener('input', e => {
+    cardTxnFilter = e.target.value;
+    renderCardTxns();
+  });
+
+  document.getElementById('page-txn-search').addEventListener('input', e => {
+    renderPageTxns(e.target.value);
+  });
+
+  document.getElementById('refresh-btn').addEventListener('click', syncData);
+
+  document.getElementById('connect-btn').addEventListener('click', async () => {
+    try {
+      const { link_token } = await (await fetch(`${API}/create-link-token`, { method: 'POST' })).json();
+      const handler = Plaid.create({
+        token: link_token,
+        onSuccess: async (public_token) => {
+          handler.destroy();
+          await fetch(`${API}/exchange-token`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ public_token }),
+          });
+          // Transition directly instead of reloading to avoid triggering rate limits
+          document.getElementById('setup-screen').style.display = 'none';
+          document.getElementById('dashboard').style.display = 'flex';
+          await syncData();
+        },
+        onExit: err => { if (err) console.error('Plaid exit:', err); },
+      });
+      handler.open();
+    } catch (err) {
+      document.getElementById('setup-err').textContent =
+        'Could not connect to backend. Is the server running?';
+    }
+  });
+
+  init();
+</script>
+</body>
+</html>
