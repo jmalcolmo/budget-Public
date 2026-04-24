@@ -64,6 +64,7 @@
     .tab:nth-child(1) { width: 130px; }
     .tab:nth-child(2) { width: 150px; }
     .tab:nth-child(3) { width: 140px; }
+    .tab:nth-child(4) { width: 110px; }
 
     .tab::after {
       content: '';
@@ -76,12 +77,14 @@
     .tab:nth-child(1)::after { background: var(--yarn-ochre); }
     .tab:nth-child(2)::after { background: var(--yarn-rust); }
     .tab:nth-child(3)::after { background: var(--yarn-slate); }
+    .tab:nth-child(4)::after { background: var(--yarn-moss); }
 
     .tab.active { color: var(--text-primary); }
     .tab.active::after { height: 3px; box-shadow: 0 -1px 0 0 currentColor inset; }
     .tab.active:nth-child(1) { border: 2px solid var(--yarn-ochre); border-bottom: none; padding: 6px 16px; }
     .tab.active:nth-child(2) { border: 2px solid var(--yarn-rust);  border-bottom: none; padding: 6px 16px; }
     .tab.active:nth-child(3) { border: 2px solid var(--yarn-slate); border-bottom: none; padding: 6px 16px; }
+    .tab.active:nth-child(4) { border: 2px solid var(--yarn-moss);  border-bottom: none; padding: 6px 16px; }
     .tab.active::after { display: none; }
 
     .tab-panel { display: none; }
@@ -271,8 +274,10 @@
     }
 
     .txn-list {
-      flex: 1;
-      min-height: 0;
+      height: 208px;
+      overflow-y: hidden;
+    }
+    .card-txns:hover .txn-list {
       overflow-y: auto;
     }
 
@@ -382,8 +387,23 @@
     /* ── Subscriptions Tab ─────────────────────────────────── */
     .subs-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    /* ── Tooltip ───────────────────────────────────────────── */
+    .tooltip-box {
+      position: fixed;
+      background: var(--yarn-bark);
+      color: var(--surface);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 9999;
+      white-space: nowrap;
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.2);
     }
 
     .sub-card {
@@ -454,6 +474,64 @@
 
     .empty { color: var(--text-muted); font-size: 12px; font-family: 'DM Mono', monospace; }
     .err   { color: var(--negative);   font-size: 12px; font-family: 'DM Mono', monospace; }
+
+    .ctx-item { padding:9px 16px; font-family:'Crimson Pro',serif; font-size:13px; cursor:pointer; color:var(--text-primary); }
+    .ctx-item:hover { background: var(--bg); }
+
+    /* ── Monthly Total Card ────────────────────────────────────── */
+    .monthly-total-card {
+      background: var(--surface);
+      border: 5px solid var(--yarn-ochre);
+      border-radius: 2px;
+      padding: 14px 20px;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.15);
+      transform: rotate(-0.3deg);
+      min-width: 160px;
+      flex-shrink: 0;
+    }
+    .monthly-total-amt {
+      font-family: 'DM Mono', monospace;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.1;
+      margin: 4px 0 2px;
+    }
+
+    /* ── Goal Cards ────────────────────────────────────────────── */
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .goal-card {
+      background: var(--surface);
+      border-radius: 2px;
+      padding: 14px 16px;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.15);
+      position: relative;
+    }
+    .goal-progress-track {
+      height: 7px;
+      background: rgba(0,0,0,0.08);
+      border-radius: 1px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .goal-progress-fill { height: 100%; border-radius: 1px; transition: width 0.3s; }
+
+    /* ── Goal type toggle ──────────────────────────────────────── */
+    .goal-type-btn {
+      padding: 6px 16px;
+      background: var(--bg);
+      border: 2px solid rgba(0,0,0,0.12);
+      border-radius: 2px;
+      font-family: 'Crimson Pro', serif;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+    .goal-type-btn.active { border-color: var(--yarn-moss); color: var(--text-primary); }
+    .goal-period-btn { flex: 1; text-align: center; }
   </style>
 </head>
 <body>
@@ -474,6 +552,7 @@
     <button class="tab active" data-tab="overview">Overview</button>
     <button class="tab" data-tab="transactions">Transactions</button>
     <button class="tab" data-tab="subscriptions">Subscriptions</button>
+    <button class="tab" data-tab="goals">Goals</button>
   </div>
 
   <!-- Overview -->
@@ -527,7 +606,7 @@
         <div class="card-title">Money Saved</div>
         <hr class="card-divider">
         <div class="saved-amount" id="saved-amount">—</div>
-        <div class="saved-sub">net saved to savings</div>
+        <div class="saved-sub" id="saved-sub">—</div>
         <div class="saved-detail" id="saved-detail"></div>
       </div>
 
@@ -573,7 +652,7 @@
   <!-- Transactions Tab -->
   <div class="tab-panel" id="tab-transactions">
     <div class="txn-page">
-      <div class="card-title" style="font-size:14px; margin-bottom:14px;">All Transactions — This Month</div>
+      <div class="card-title" style="font-size:14px; margin-bottom:14px;">All Transactions — Last 35 Days</div>
       <input class="txn-page-search" id="page-txn-search" placeholder="Search transactions..." type="text">
       <div class="txn-page-row hdr">
         <span>Date</span><span>Merchant</span><span>Category</span><span style="text-align:right;">Amount</span>
@@ -584,10 +663,142 @@
 
   <!-- Subscriptions Tab -->
   <div class="tab-panel" id="tab-subscriptions">
-    <div style="margin-bottom:18px;">
-      <div class="card-title" style="font-size:14px; letter-spacing:.08em;">Detected Recurring Payments</div>
+    <div style="overflow-y:auto; flex:1; min-height:0; padding-right:4px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; gap:20px;">
+        <div>
+          <div class="card-title" style="font-size:14px; letter-spacing:.08em;">Subscriptions</div>
+          <span class="muted" style="font-size:11px; font-family:'Crimson Pro',serif;">Right-click any transaction to create one</span>
+        </div>
+        <div class="monthly-total-card">
+          <div class="card-title">Monthly Total</div>
+          <div class="monthly-total-amt" id="monthly-total-amt">—</div>
+          <div class="muted" style="font-size:11px; font-family:'Crimson Pro',serif;">estimated / month</div>
+        </div>
+      </div>
+      <div class="subs-grid" id="subs-grid" style="margin-bottom:32px;"></div>
+
+      <div style="margin-bottom:14px;">
+        <div class="card-title" style="font-size:14px; letter-spacing:.08em;">Frequent Spending</div>
+        <div class="muted" style="font-size:11px; font-family:'Crimson Pro',serif; margin-top:2px;">Places you spend regularly — last 4 weeks</div>
+      </div>
+      <div class="subs-grid" id="freq-grid"></div>
     </div>
-    <div class="subs-grid" id="subs-grid"></div>
+  </div>
+
+  <!-- Goals Tab -->
+  <div class="tab-panel" id="tab-goals">
+    <div style="overflow-y:auto; flex:1; min-height:0; padding-right:4px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;">
+        <div class="card-title" style="font-size:14px; letter-spacing:.08em;">Spending Goals</div>
+        <button id="add-goal-btn" style="font-family:'Crimson Pro',serif; font-size:13px; font-weight:600; background:var(--yarn-moss); color:var(--surface); border:none; border-radius:2px; padding:7px 18px; cursor:pointer; letter-spacing:0.05em;">＋ Add Goal</button>
+      </div>
+      <div class="goals-grid" id="goals-grid">
+        <span class="empty" style="grid-column:1/-1;">No goals yet. Click ＋ Add Goal to get started.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Context Menu -->
+<div id="ctx-menu" style="display:none; position:fixed; background:var(--surface); border:2px solid var(--yarn-bark); border-radius:2px; box-shadow:3px 3px 0 rgba(0,0,0,0.18); z-index:1000; min-width:190px;">
+  <div id="ctx-rename"     class="ctx-item">Rename Transaction</div>
+  <div id="ctx-change-cat" class="ctx-item">Change Category</div>
+  <div style="border-top:1px solid rgba(0,0,0,0.08); margin:3px 0;"></div>
+  <div id="ctx-create-sub" class="ctx-item">Create Subscription</div>
+</div>
+
+<!-- Tooltip -->
+<div id="tooltip-box" class="tooltip-box" style="display:none;"></div>
+
+<!-- Rename Modal -->
+<div id="rename-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.35); z-index:2000; align-items:center; justify-content:center;">
+  <div style="background:var(--surface); border:5px solid var(--yarn-slate); border-radius:2px; box-shadow:6px 6px 0 rgba(0,0,0,0.2); padding:32px 36px; min-width:340px; transform:rotate(0.3deg);">
+    <div class="card-title" style="font-size:14px; margin-bottom:6px;">Rename Transaction</div>
+    <div id="rename-orig-label" style="font-family:'DM Mono',monospace; font-size:12px; color:var(--text-muted); margin-bottom:16px;"></div>
+    <input id="rename-input" type="text" placeholder="New display name..." style="width:100%; background:var(--bg); border:1px solid rgba(0,0,0,0.2); border-radius:2px; padding:8px 12px; font-family:'DM Mono',monospace; font-size:13px; color:var(--text-primary); outline:none; margin-bottom:8px;">
+    <div style="font-size:11px; color:var(--text-muted); font-family:'Crimson Pro',serif; margin-bottom:20px;">Similar transaction names will automatically use this name. Hover renamed items to see the original.</div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button id="rename-confirm" style="background:var(--yarn-slate); color:var(--surface); border:none; border-radius:2px; padding:8px 20px; font-family:'Crimson Pro',serif; font-size:13px; cursor:pointer;">Save</button>
+      <button id="rename-cancel"  style="background:none; border:none; font-family:'Crimson Pro',serif; font-size:12px; color:var(--text-muted); cursor:pointer; text-decoration:underline;">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Category Modal -->
+<div id="cat-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.35); z-index:2000; align-items:center; justify-content:center;">
+  <div style="background:var(--surface); border:5px solid var(--yarn-mauve); border-radius:2px; box-shadow:6px 6px 0 rgba(0,0,0,0.2); padding:32px 36px; min-width:300px; transform:rotate(-0.3deg);">
+    <div class="card-title" style="font-size:14px; margin-bottom:6px;">Change Category</div>
+    <div id="cat-modal-merchant" style="font-family:'DM Mono',monospace; font-size:14px; margin-bottom:16px;"></div>
+    <select id="cat-select" style="width:100%; background:var(--bg); border:1px solid rgba(0,0,0,0.2); border-radius:2px; padding:8px 10px; font-family:'Crimson Pro',serif; font-size:13px; color:var(--text-primary); margin-bottom:10px; outline:none; cursor:pointer;"></select>
+    <div id="cat-new-wrap" style="display:none; margin-bottom:10px;">
+      <input id="cat-new-input" type="text" placeholder="New category name..." style="width:100%; background:var(--bg); border:1px solid rgba(0,0,0,0.2); border-radius:2px; padding:8px 12px; font-family:'DM Mono',monospace; font-size:13px; color:var(--text-primary); outline:none;">
+    </div>
+    <div style="font-size:11px; color:var(--text-muted); font-family:'Crimson Pro',serif; margin-bottom:16px;">Applied to all transactions from this merchant.</div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button id="cat-confirm" style="background:var(--yarn-mauve); color:var(--surface); border:none; border-radius:2px; padding:8px 20px; font-family:'Crimson Pro',serif; font-size:13px; cursor:pointer;">Apply</button>
+      <button id="cat-cancel"  style="background:none; border:none; font-family:'Crimson Pro',serif; font-size:12px; color:var(--text-muted); cursor:pointer; text-decoration:underline;">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Goal Modal -->
+<div id="goal-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.35); z-index:2000; align-items:center; justify-content:center;">
+  <div style="background:var(--surface); border:5px solid var(--yarn-moss); border-radius:2px; box-shadow:6px 6px 0 rgba(0,0,0,0.2); padding:32px 36px; min-width:360px; transform:rotate(0.2deg);">
+    <div class="card-title" style="font-size:14px; margin-bottom:14px;">Create Goal</div>
+
+    <div style="margin-bottom:14px;">
+      <div class="card-title" style="margin-bottom:7px;">Track by</div>
+      <div style="display:flex; gap:8px;">
+        <button class="goal-type-btn active" data-type="category">Category</button>
+        <button class="goal-type-btn" data-type="merchant">Merchant</button>
+      </div>
+    </div>
+
+    <div id="goal-cat-wrap" style="margin-bottom:14px;">
+      <select id="goal-cat-select" style="width:100%; background:var(--bg); border:1px solid rgba(0,0,0,0.2); border-radius:2px; padding:8px 10px; font-family:'Crimson Pro',serif; font-size:13px; color:var(--text-primary); outline:none; cursor:pointer;"></select>
+    </div>
+    <div id="goal-merchant-wrap" style="display:none; margin-bottom:14px;">
+      <input id="goal-merchant-input" type="text" placeholder="e.g. Circle K, Starbucks..." style="width:100%; background:var(--bg); border:1px solid rgba(0,0,0,0.2); border-radius:2px; padding:8px 12px; font-family:'DM Mono',monospace; font-size:13px; color:var(--text-primary); outline:none;">
+    </div>
+
+    <div class="card-title" style="margin-bottom:7px;">Time period</div>
+    <div style="display:flex; gap:8px; margin-bottom:14px;">
+      <button class="goal-period-btn goal-type-btn" data-period="weekly">Weekly</button>
+      <button class="goal-period-btn goal-type-btn active" data-period="monthly">Monthly</button>
+      <button class="goal-period-btn goal-type-btn" data-period="yearly">Yearly</button>
+    </div>
+
+    <div style="margin-bottom:18px;">
+      <label style="display:flex; align-items:center; gap:8px; font-family:'Crimson Pro',serif; font-size:13px; cursor:pointer;">
+        <input type="checkbox" id="goal-budget-check"> Set a spending limit
+      </label>
+      <div id="goal-budget-wrap" style="display:none; margin-top:8px;">
+        <input id="goal-budget-input" type="number" min="0" step="0.01" placeholder="0.00" style="width:100%; background:var(--bg); border:1px solid rgba(0,0,0,0.2); border-radius:2px; padding:8px 12px; font-family:'DM Mono',monospace; font-size:13px; color:var(--text-primary); outline:none;">
+      </div>
+    </div>
+
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button id="goal-confirm" style="background:var(--yarn-moss); color:var(--surface); border:none; border-radius:2px; padding:8px 20px; font-family:'Crimson Pro',serif; font-size:13px; cursor:pointer;">Create Goal</button>
+      <button id="goal-cancel"  style="background:none; border:none; font-family:'Crimson Pro',serif; font-size:12px; color:var(--text-muted); cursor:pointer; text-decoration:underline;">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Frequency Modal -->
+<div id="freq-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.35); z-index:2000; align-items:center; justify-content:center;">
+  <div style="background:var(--surface); border:5px solid var(--yarn-ochre); border-radius:2px; box-shadow:6px 6px 0 rgba(0,0,0,0.2); padding:32px 36px; min-width:300px; transform:rotate(-0.3deg);">
+    <div class="card-title" style="font-size:14px; margin-bottom:6px;">Create Subscription</div>
+    <div id="freq-modal-merchant" style="font-family:'DM Mono',monospace; font-size:16px; margin-bottom:4px;"></div>
+    <div id="freq-modal-amount" style="font-family:'DM Mono',monospace; font-size:13px; color:var(--text-muted); margin-bottom:20px;"></div>
+    <div class="card-title" style="margin-bottom:10px;">How often?</div>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button class="freq-opt" data-freq="daily"    style="text-align:left; padding:8px 14px; background:var(--bg); border:2px solid var(--yarn-clay);  border-radius:2px; font-family:'Crimson Pro',serif; font-size:13px; cursor:pointer;">Daily</button>
+      <button class="freq-opt" data-freq="weekly"   style="text-align:left; padding:8px 14px; background:var(--bg); border:2px solid var(--yarn-sage);  border-radius:2px; font-family:'Crimson Pro',serif; font-size:13px; cursor:pointer;">Weekly</button>
+      <button class="freq-opt" data-freq="biweekly" style="text-align:left; padding:8px 14px; background:var(--bg); border:2px solid var(--yarn-slate); border-radius:2px; font-family:'Crimson Pro',serif; font-size:13px; cursor:pointer;">Every 2 Weeks</button>
+      <button class="freq-opt" data-freq="monthly"  style="text-align:left; padding:8px 14px; background:var(--bg); border:2px solid var(--yarn-rust);  border-radius:2px; font-family:'Crimson Pro',serif; font-size:13px; cursor:pointer;">Monthly</button>
+      <button class="freq-opt" data-freq="yearly"   style="text-align:left; padding:8px 14px; background:var(--bg); border:2px solid var(--yarn-mauve); border-radius:2px; font-family:'Crimson Pro',serif; font-size:13px; cursor:pointer;">Yearly</button>
+    </div>
+    <button id="freq-modal-cancel" style="margin-top:18px; background:none; border:none; font-family:'Crimson Pro',serif; font-size:12px; color:var(--text-muted); cursor:pointer; text-decoration:underline;">Cancel</button>
   </div>
 </div>
 
@@ -801,18 +1012,23 @@
       })
       .filter(t => {
         if (!f) return true;
-        return (t.merchant_name || t.name || '').toLowerCase().includes(f)
-          || (t.personal_finance_category?.primary || '').toLowerCase().includes(f);
+        const nd = txnName(t);
+        return nd.display.toLowerCase().includes(f)
+          || (t.merchant_name || t.name || '').toLowerCase().includes(f)
+          || getTxnCat(t).toLowerCase().includes(f);
       })
-      .sort((a, b) => b.date.localeCompare(a.date));
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .slice(0, 20);
 
     document.getElementById('card-txn-list').innerHTML = rows.map(t => {
       const cls  = t.amount < 0 ? 'pos' : 'neg';
       const sign = t.amount < 0 ? '+' : '-';
-      const cat  = (t.personal_finance_category?.primary || '').replace(/_/g, ' ');
-      return `<div class="txn-row">
+      const cat  = getTxnCat(t);
+      const nd   = txnName(t);
+      const orig = nd.renamed ? ` data-original="${(t.merchant_name || t.name || '').replace(/"/g,'&quot;')}"` : '';
+      return `<div class="txn-row"${orig}>
         <span class="txn-date">${fmtShort(t.date)}</span>
-        <span class="txn-merchant">${t.merchant_name || t.name}</span>
+        <span class="txn-merchant${nd.renamed ? ' renamed-item' : ''}">${nd.display}</span>
         <span class="txn-cat">${cat}</span>
         <span class="txn-amt ${cls}">${sign}${fmt(Math.abs(t.amount))}</span>
       </div>`;
@@ -823,7 +1039,7 @@
     const start = monthStart(0);
     const cats  = {};
     txns.filter(t => txnDate(t) >= start && t.amount > 0).forEach(t => {
-      const c = (t.personal_finance_category?.primary || 'OTHER').replace(/_/g, ' ');
+      const c = getTxnCat(t);
       cats[c] = (cats[c] || 0) + t.amount;
     });
 
@@ -937,93 +1153,322 @@
 
   function renderPageTxns(filter) {
     const f = (filter || '').toLowerCase();
+    const cutoff = new Date(); cutoff.setHours(0,0,0,0); cutoff.setDate(cutoff.getDate() - 35);
     const rows = allTxns
-      .filter(t => txnDate(t) >= monthStart(0))
-      .filter(t => !f
-        || (t.merchant_name || t.name || '').toLowerCase().includes(f)
-        || (t.personal_finance_category?.primary || '').toLowerCase().includes(f))
+      .filter(t => txnDate(t) >= cutoff)
+      .filter(t => {
+        if (!f) return true;
+        const nd = txnName(t);
+        return nd.display.toLowerCase().includes(f)
+          || (t.merchant_name || t.name || '').toLowerCase().includes(f)
+          || getTxnCat(t).toLowerCase().includes(f);
+      })
       .sort((a, b) => b.date.localeCompare(a.date));
 
     document.getElementById('page-txn-list').innerHTML = rows.map(t => {
       const cls  = t.amount < 0 ? 'pos' : 'neg';
       const sign = t.amount < 0 ? '+' : '-';
-      const cat  = (t.personal_finance_category?.primary || '').replace(/_/g, ' ');
-      return `<div class="txn-page-row">
+      const cat  = getTxnCat(t);
+      const nd   = txnName(t);
+      const rawMerchant = (t.merchant_name || t.name || '').replace(/"/g, '&quot;');
+      const orig = nd.renamed ? ` data-original="${rawMerchant}"` : '';
+      return `<div class="txn-page-row${nd.renamed ? ' renamed-item' : ''}" data-merchant="${rawMerchant}" data-display="${nd.display.replace(/"/g,'&quot;')}" data-amount="${t.amount}" data-date="${t.date}"${orig} style="cursor:context-menu;">
         <span>${fmtDate(t.date)}</span>
-        <span>${t.merchant_name || t.name}</span>
+        <span>${nd.display}</span>
         <span style="color:var(--text-muted); font-size:11px;">${cat}</span>
         <span class="${cls}" style="text-align:right;">${sign}${fmt(Math.abs(t.amount))}</span>
       </div>`;
     }).join('');
   }
 
-  function renderSubs(rec) {
+  // ── Manual Subscriptions (localStorage) ─────────────────────
+
+  const SUBS_KEY = 'budget_subscriptions';
+
+  function loadManualSubs() {
+    try { return JSON.parse(localStorage.getItem(SUBS_KEY) || '[]'); } catch { return []; }
+  }
+
+  function saveManualSubs(subs) {
+    localStorage.setItem(SUBS_KEY, JSON.stringify(subs));
+  }
+
+  function subNextExpected(lastCharged, frequency) {
+    const d = new Date(lastCharged + 'T12:00:00');
+    switch (frequency) {
+      case 'daily':    d.setDate(d.getDate() + 1); break;
+      case 'weekly':   d.setDate(d.getDate() + 7); break;
+      case 'biweekly': d.setDate(d.getDate() + 14); break;
+      case 'monthly':  d.setMonth(d.getMonth() + 1); break;
+      case 'yearly':   d.setFullYear(d.getFullYear() + 1); break;
+    }
+    return toDateStr(d);
+  }
+
+  function renderMonthlyTotal() {
+    const subs = loadManualSubs();
+    const total = subs.reduce((s, sub) => {
+      const m = { daily: 30.44, weekly: 4.33, biweekly: 2.17, monthly: 1, yearly: 1/12 };
+      return s + sub.amount * (m[sub.frequency] || 1);
+    }, 0);
+    const el = document.getElementById('monthly-total-amt');
+    if (el) el.textContent = fmt(total);
+  }
+
+  function renderSubs() {
     const yarns = ['--yarn-ochre','--yarn-rust','--yarn-slate','--yarn-sage',
                    '--yarn-mauve','--yarn-bark','--yarn-moss','--yarn-clay'];
+    const subs = loadManualSubs();
+    renderMonthlyTotal();
+    const today = new Date(); today.setHours(0,0,0,0);
 
-    if (!rec.length) {
+    if (!subs.length) {
       document.getElementById('subs-grid').innerHTML =
-        '<span class="empty">No recurring payments detected yet. More transaction history helps.</span>';
+        '<span class="empty">No subscriptions yet. Right-click a transaction to create one.</span>';
+    } else {
+      document.getElementById('subs-grid').innerHTML = subs.map((s, i) => {
+        const next = subNextExpected(s.lastCharged, s.frequency);
+        const daysUntil = Math.round((new Date(next + 'T12:00:00') - today) / 86400000);
+        const soon = daysUntil >= 0 && daysUntil <= 7;
+        const overdue = daysUntil < 0;
+        const badgeCls = (soon || overdue) ? 'soon' : 'high';
+        const badgeTxt = overdue ? 'overdue' : soon ? 'due soon' : s.frequency;
+        const dateLabel = overdue ? `${Math.abs(daysUntil)}d overdue`
+          : daysUntil === 0 ? 'Due today'
+          : daysUntil === 1 ? 'Due tomorrow'
+          : `Due ${fmtDate(next)}`;
+        const rot = i % 2 === 0 ? '-0.3deg' : '0.3deg';
+
+        return `<div class="sub-card" style="border: 4px solid var(${yarns[i % yarns.length]}); transform: rotate(${rot}); position:relative;">
+          <button onclick="deleteSub(${s.id})" style="position:absolute; top:8px; right:8px; background:none; border:none; color:var(--text-muted); font-size:14px; cursor:pointer; line-height:1;">×</button>
+          <span class="sub-badge ${badgeCls}">${badgeTxt}</span>
+          <div class="sub-merchant">${s.merchant}</div>
+          <div class="sub-amount">${fmt(s.amount)}</div>
+          <div class="sub-meta">
+            ${s.frequency} · ${dateLabel}<br>
+            Last charged ${fmtDate(s.lastCharged)}
+          </div>
+        </div>`;
+      }).join('');
+    }
+  }
+
+  function deleteSub(id) {
+    const subs = loadManualSubs().filter(s => s.id !== id);
+    saveManualSubs(subs);
+    renderSubs();
+  }
+
+  function detectFrequentSpending(txns) {
+    const today = new Date(); today.setHours(0,0,0,0);
+    const cutoff = new Date(today); cutoff.setDate(cutoff.getDate() - 28);
+    const manualSubMerchants = new Set(loadManualSubs().map(s => normName(s.merchant)));
+
+    const groups = {};
+    for (const t of txns) {
+      if (t.amount <= 0) continue;
+      if (txnDate(t) < cutoff) continue;
+      const key = normName(t.merchant_name || t.name);
+      if (!key || manualSubMerchants.has(key)) continue;
+      if (!groups[key]) groups[key] = { merchant: t.merchant_name || t.name, txns: [] };
+      groups[key].txns.push(t);
+    }
+
+    const results = [];
+    for (const { merchant, txns: mt } of Object.values(groups)) {
+      if (mt.length < 2) continue;
+      const weeksActive = new Set(mt.map(t => Math.floor((today - txnDate(t)) / (7 * 86400000)))).size;
+      if (weeksActive < 2) continue;
+      const totalSpent = mt.reduce((s, t) => s + t.amount, 0);
+      results.push({ merchant, avgWeekly: totalSpent / 4, totalSpent, count: mt.length, weeksActive });
+    }
+
+    return results.sort((a, b) => b.avgWeekly - a.avgWeekly);
+  }
+
+  function renderFreqSpending() {
+    const yarns = ['--yarn-moss','--yarn-clay','--yarn-bark','--yarn-mauve',
+                   '--yarn-slate','--yarn-sage','--yarn-rust','--yarn-ochre'];
+    const freq = detectFrequentSpending(allTxns);
+    const grid = document.getElementById('freq-grid');
+
+    if (!freq.length) {
+      grid.innerHTML = '<span class="empty">Not enough history yet to detect frequent spending.</span>';
       return;
     }
 
-    document.getElementById('subs-grid').innerHTML = rec.map((r, i) => {
-      const soon    = r.daysUntil >= 0 && r.daysUntil <= 7;
-      const overdue = r.daysUntil < 0;
-      const badgeCls  = (soon || overdue) ? 'soon' : r.confidence;
-      const badgeTxt  = overdue ? 'overdue' : soon ? 'due soon' : r.confidence;
-      const dateLabel = overdue ? `${Math.abs(r.daysUntil)}d overdue`
-        : r.daysUntil === 0 ? 'Due today'
-        : r.daysUntil === 1 ? 'Due tomorrow'
-        : `Due ${fmtDate(r.nextExpected)}`;
-      const rot = i % 2 === 0 ? '-0.3deg' : '0.3deg';
-
+    grid.innerHTML = freq.map((f, i) => {
+      const rot = i % 2 === 0 ? '0.4deg' : '-0.3deg';
       return `<div class="sub-card" style="border: 4px solid var(${yarns[i % yarns.length]}); transform: rotate(${rot});">
-        <span class="sub-badge ${badgeCls}">${badgeTxt}</span>
-        <div class="sub-merchant">${r.merchant}</div>
-        <div class="sub-amount">${fmt(r.amount)}</div>
+        <div class="sub-merchant">${f.merchant}</div>
+        <div class="sub-amount" style="font-size:22px;">${fmt(f.avgWeekly)}<span style="font-size:12px; color:var(--text-muted); font-weight:400;">/wk</span></div>
         <div class="sub-meta">
-          ${r.interval} · ${dateLabel}<br>
-          Last charged ${fmtDate(r.lastCharged)}<br>
-          ${r.dataPoints} data point${r.dataPoints !== 1 ? 's' : ''}
+          ${fmt(f.totalSpent)} over 4 weeks<br>
+          ${f.count} transaction${f.count !== 1 ? 's' : ''} · ${f.weeksActive} of 4 weeks
         </div>
       </div>`;
     }).join('');
   }
 
   function renderSavings(txns) {
-    const isSavings = t => {
-      const name   = (t.merchant_name || t.name || '').toLowerCase();
-      const detail = (t.personal_finance_category?.detailed || '').toLowerCase();
-      const primary = (t.personal_finance_category?.primary || '');
-      return name.includes('sav') || detail.includes('sav') ||
-        (primary === 'TRANSFER_OUT' && detail.includes('account'));
-    };
-
-    const deposited = txns.filter(t => t.amount > 0 && isSavings(t));
-    const withdrawn = txns.filter(t => t.amount < 0 && isSavings(t));
-
-    const totalDeposited = deposited.reduce((s, t) => s + t.amount, 0);
-    const totalWithdrawn = Math.abs(withdrawn.reduce((s, t) => s + t.amount, 0));
-    const net = totalDeposited - totalWithdrawn;
-
-    const thisMonthDep = deposited
-      .filter(t => txnDate(t) >= monthStart(0))
-      .reduce((s, t) => s + t.amount, 0);
-
     const amtEl = document.getElementById('saved-amount');
+    if (!txns.length) { amtEl.textContent = '—'; return; }
+
+    const today = new Date(); today.setHours(0,0,0,0);
+    const oneYearAgo = new Date(today); oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+    const sorted = [...txns].sort((a,b) => a.date.localeCompare(b.date));
+    const dataStart = new Date(sorted[0].date + 'T12:00:00');
+    const start = dataStart > oneYearAgo ? dataStart : oneYearAgo;
+
+    const inRange  = txns.filter(t => txnDate(t) >= start);
+    const totalIn  = inRange.filter(t => t.amount < 0).reduce((s,t) => s + Math.abs(t.amount), 0);
+    const totalOut = inRange.filter(t => t.amount > 0).reduce((s,t) => s + t.amount, 0);
+    const net = totalIn - totalOut;
+
+    const startLabel = start.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    const endLabel   = today.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    const months     = Math.max(1, Math.round((today - start) / (30.44 * 86400000)));
+
     amtEl.textContent = fmt(Math.abs(net));
     amtEl.style.color = net >= 0 ? 'var(--positive)' : 'var(--negative)';
+    document.getElementById('saved-sub').textContent = `net ${net >= 0 ? 'saved' : 'overspent'} · ${months}mo`;
+    document.getElementById('saved-detail').innerHTML =
+      `+${fmt(totalIn)} added\n−${fmt(totalOut)} spent\n${startLabel} – ${endLabel}`;
+  }
 
-    const detEl = document.getElementById('saved-detail');
-    if (totalDeposited === 0) {
-      detEl.innerHTML = 'no savings transfers detected';
-    } else {
-      detEl.innerHTML =
-        `+${fmt(totalDeposited)} total deposited` +
-        (totalWithdrawn > 0 ? `<br>−${fmt(totalWithdrawn)} withdrawn` : '') +
-        `<br>+${fmt(thisMonthDep)} this month`;
+  // ── Goals System ─────────────────────────────────────────────
+  const GOALS_KEY = 'budget_goals';
+  function loadGoals() { try { return JSON.parse(localStorage.getItem(GOALS_KEY) || '[]'); } catch { return []; } }
+  function saveGoals(g) { localStorage.setItem(GOALS_KEY, JSON.stringify(g)); }
+
+  function periodRange(period, offset) {
+    if (period === 'weekly') {
+      const s = weekStart(); s.setDate(s.getDate() - 7 * offset);
+      const e = new Date(s); e.setDate(e.getDate() + 6); e.setHours(23,59,59,999);
+      return { start: s, end: e };
     }
+    if (period === 'monthly') return { start: monthStart(offset), end: monthEnd(offset) };
+    const year = new Date().getFullYear() - offset;
+    return { start: new Date(year, 0, 1), end: new Date(year, 11, 31, 23, 59, 59) };
+  }
+
+  function goalSpend(goal, txns, start, end) {
+    return txns.filter(t => {
+      const d = txnDate(t);
+      if (d < start || d > end || t.amount <= 0) return false;
+      if (goal.targetType === 'category') {
+        return getTxnCat(t).toLowerCase() === goal.target.toLowerCase();
+      }
+      const raw  = normName(t.merchant_name || t.name || '');
+      const disp = normName(txnName(t).display);
+      return bigramSimilarity(raw, goal.target) >= 0.5 || bigramSimilarity(disp, goal.target) >= 0.5;
+    }).reduce((s, t) => s + t.amount, 0);
+  }
+
+  function renderGoals() {
+    const goals = loadGoals();
+    const grid  = document.getElementById('goals-grid');
+    if (!grid) return;
+    if (!goals.length) {
+      grid.innerHTML = '<span class="empty" style="grid-column:1/-1;">No goals yet. Click ＋ Add Goal to get started.</span>';
+      return;
+    }
+    const yarns = ['--yarn-sage','--yarn-rust','--yarn-slate','--yarn-mauve','--yarn-bark','--yarn-moss','--yarn-clay','--yarn-ochre'];
+    grid.innerHTML = goals.map((g, i) => {
+      const { start: cs, end: ce } = periodRange(g.period, 0);
+      const { start: ps, end: pe } = periodRange(g.period, 1);
+      const cur  = goalSpend(g, allTxns, cs, ce);
+      const prev = goalSpend(g, allTxns, ps, pe);
+      const rot  = i % 2 === 0 ? '-0.3deg' : '0.4deg';
+      const yarn = yarns[i % yarns.length];
+
+      let barPct, fillColor, statusText, statusColor;
+      if (g.budget) {
+        barPct    = Math.min(120, cur / g.budget * 100);
+        fillColor = barPct > 100 ? 'var(--negative)' : `var(${yarn})`;
+        const rem = g.budget - cur;
+        statusText  = rem >= 0 ? `${fmt(rem)} remaining of ${fmt(g.budget)} limit` : `${fmt(Math.abs(rem))} over limit`;
+        statusColor = rem >= 0 ? 'var(--positive)' : 'var(--negative)';
+      } else {
+        barPct    = prev > 0 ? Math.min(120, cur / prev * 100) : (cur > 0 ? 100 : 0);
+        fillColor = barPct > 100 ? 'var(--negative)' : `var(${yarn})`;
+        const diff = prev - cur;
+        const label = g.period === 'weekly' ? 'week' : g.period === 'monthly' ? 'month' : 'year';
+        statusText  = prev > 0
+          ? (diff >= 0 ? `${fmt(diff)} under last ${label}` : `${fmt(Math.abs(diff))} over last ${label}`)
+          : 'No data for previous period';
+        statusColor = diff >= 0 ? 'var(--positive)' : 'var(--negative)';
+      }
+
+      const prevLabel = g.period === 'weekly' ? 'last week' : g.period === 'monthly' ? 'last month' : 'last year';
+      const curLabel  = g.period === 'weekly' ? 'this week' : g.period === 'monthly' ? 'this month' : 'this year';
+
+      return `<div class="goal-card" style="border:4px solid var(${yarn}); transform:rotate(${rot});">
+        <button onclick="deleteGoal(${g.id})" style="position:absolute;top:8px;right:8px;background:none;border:none;color:var(--text-muted);font-size:14px;cursor:pointer;line-height:1;">×</button>
+        <div style="font-family:'DM Mono',monospace;font-size:13px;font-weight:500;margin-bottom:2px;padding-right:18px;">${g.label}</div>
+        <div style="font-size:10px;color:var(--text-muted);font-family:'Crimson Pro',serif;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;">${g.period} · ${g.targetType}</div>
+        ${g.budget
+          ? `<div style="display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:11px;color:var(--text-muted);margin-bottom:2px;"><span>limit</span><span>${fmt(g.budget)}</span></div>`
+          : `<div style="display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:11px;color:var(--text-muted);margin-bottom:2px;"><span>${prevLabel}</span><span>${prev > 0 ? fmt(prev) : '—'}</span></div>`}
+        <div style="display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:15px;margin-bottom:4px;"><span style="color:var(--text-muted);font-size:11px;align-self:center;">${curLabel}</span><span>${fmt(cur)}</span></div>
+        <div class="goal-progress-track"><div class="goal-progress-fill" style="width:${Math.min(100,barPct)}%;background:${fillColor};"></div></div>
+        <div style="font-size:11px;color:${statusColor};font-family:'DM Mono',monospace;">${statusText}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function deleteGoal(id) {
+    saveGoals(loadGoals().filter(g => g.id !== id));
+    renderGoals();
+  }
+
+  // ── Rename System ────────────────────────────────────────────
+  const RENAMES_KEY = 'budget_renames';
+  function loadRenames() { try { return JSON.parse(localStorage.getItem(RENAMES_KEY) || '[]'); } catch { return []; } }
+  function saveRenames(r) { localStorage.setItem(RENAMES_KEY, JSON.stringify(r)); }
+
+  function bigramSimilarity(a, b) {
+    if (!a || !b) return 0;
+    if (a === b) return 1;
+    const bgs = s => { const r = []; for (let i = 0; i < s.length - 1; i++) r.push(s.slice(i, i+2)); return r; };
+    const ab = bgs(a), bb = bgs(b);
+    if (!ab.length || !bb.length) return 0;
+    const used = new Array(bb.length).fill(false);
+    let hits = 0;
+    for (const g of ab) { const i = bb.findIndex((x,j) => !used[j] && x === g); if (i >= 0) { hits++; used[i] = true; } }
+    return (2 * hits) / (ab.length + bb.length);
+  }
+
+  function getDisplayName(rawName) {
+    const norm = normName(rawName);
+    let best = null, bestScore = 0;
+    for (const r of loadRenames()) {
+      const score = bigramSimilarity(norm, r.normKey);
+      if (score > bestScore && score >= 0.5) { best = r; bestScore = score; }
+    }
+    return best ? { display: best.display, original: rawName, renamed: true } : { display: rawName, renamed: false };
+  }
+
+  function txnName(t) { return getDisplayName(t.merchant_name || t.name || ''); }
+
+  // ── Category Override System ─────────────────────────────────
+  const CAT_KEY = 'budget_cats';
+  const CUSTOM_CAT_KEY = 'budget_custom_cats';
+  const DEFAULT_CATS = ['BANK FEES','ENTERTAINMENT','FOOD AND DRINK','GENERAL MERCHANDISE',
+    'GENERAL SERVICES','GOVERNMENT AND NON PROFIT','HOME IMPROVEMENT','INCOME',
+    'LOAN PAYMENTS','MEDICAL','OTHER','PERSONAL CARE','TRANSFER IN','TRANSFER OUT',
+    'TRANSPORTATION','TRAVEL','UTILITIES'];
+
+  function loadCatOverrides() { try { return JSON.parse(localStorage.getItem(CAT_KEY) || '{}'); } catch { return {}; } }
+  function saveCatOverrides(c) { localStorage.setItem(CAT_KEY, JSON.stringify(c)); }
+  function loadCustomCats() { try { return JSON.parse(localStorage.getItem(CUSTOM_CAT_KEY) || '[]'); } catch { return []; } }
+  function saveCustomCats(c) { localStorage.setItem(CUSTOM_CAT_KEY, JSON.stringify(c)); }
+
+  function getTxnCat(t) {
+    const key = normName(t.merchant_name || t.name || '');
+    const ovr = loadCatOverrides();
+    if (ovr[key]) return ovr[key];
+    return (t.personal_finance_category?.primary || 'OTHER').replace(/_/g, ' ');
   }
 
   function renderAll(data) {
@@ -1040,7 +1485,9 @@
     renderTrend(allTxns);
     renderEstimate(allTxns, recurring);
     renderPageTxns('');
-    renderSubs(recurring);
+    renderSubs();
+    renderFreqSpending();
+    renderGoals();
     if (allTxns.length) setTimeout(() => renderSparkline(allTxns), 50);
   }
 
@@ -1130,6 +1577,249 @@
   });
 
   document.getElementById('refresh-btn').addEventListener('click', syncData);
+
+  // ── Context Menu ─────────────────────────────────────────────
+  let ctxTxn = null;
+  const ctxMenu = document.getElementById('ctx-menu');
+  const freqModal = document.getElementById('freq-modal');
+
+  document.getElementById('page-txn-list').addEventListener('contextmenu', e => {
+    const row = e.target.closest('[data-merchant]');
+    if (!row) return;
+    e.preventDefault();
+    ctxTxn = { merchant: row.dataset.merchant, display: row.dataset.display || row.dataset.merchant, amount: parseFloat(row.dataset.amount), date: row.dataset.date };
+    ctxMenu.style.left = e.clientX + 'px';
+    ctxMenu.style.top  = e.clientY + 'px';
+    ctxMenu.style.display = 'block';
+  });
+
+  document.addEventListener('click', () => { ctxMenu.style.display = 'none'; });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      ctxMenu.style.display = 'none';
+      freqModal.style.display = 'none';
+      document.getElementById('rename-modal').style.display = 'none';
+      document.getElementById('cat-modal').style.display = 'none';
+      document.getElementById('goal-modal').style.display = 'none';
+    }
+  });
+
+  document.getElementById('ctx-create-sub').addEventListener('click', () => {
+    if (!ctxTxn) return;
+    ctxMenu.style.display = 'none';
+    document.getElementById('freq-modal-merchant').textContent = ctxTxn.display;
+    document.getElementById('freq-modal-amount').textContent = fmt(Math.abs(ctxTxn.amount));
+    freqModal.style.display = 'flex';
+  });
+
+  // ── Rename Modal ─────────────────────────────────────────────
+  const renameModal = document.getElementById('rename-modal');
+
+  document.getElementById('ctx-rename').addEventListener('click', () => {
+    if (!ctxTxn) return;
+    ctxMenu.style.display = 'none';
+    document.getElementById('rename-orig-label').textContent = 'Original: ' + ctxTxn.merchant;
+    document.getElementById('rename-input').value = ctxTxn.display !== ctxTxn.merchant ? ctxTxn.display : '';
+    renameModal.style.display = 'flex';
+    setTimeout(() => document.getElementById('rename-input').focus(), 50);
+  });
+
+  document.getElementById('rename-cancel').addEventListener('click', () => { renameModal.style.display = 'none'; });
+  renameModal.addEventListener('click', e => { if (e.target === renameModal) renameModal.style.display = 'none'; });
+
+  document.getElementById('rename-confirm').addEventListener('click', () => {
+    if (!ctxTxn) return;
+    const newName = document.getElementById('rename-input').value.trim();
+    if (!newName) return;
+    const renames = loadRenames().filter(r => r.normKey !== normName(ctxTxn.merchant));
+    renames.push({ normKey: normName(ctxTxn.merchant), display: newName });
+    saveRenames(renames);
+    renameModal.style.display = 'none';
+    renderPageTxns(document.getElementById('page-txn-search').value);
+    renderCardTxns();
+    renderCategories(allTxns);
+    renderFreqSpending();
+  });
+
+  document.getElementById('rename-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('rename-confirm').click();
+  });
+
+  // ── Category Modal ───────────────────────────────────────────
+  const catModal = document.getElementById('cat-modal');
+
+  document.getElementById('ctx-change-cat').addEventListener('click', () => {
+    if (!ctxTxn) return;
+    ctxMenu.style.display = 'none';
+    document.getElementById('cat-modal-merchant').textContent = ctxTxn.display;
+    document.getElementById('cat-new-wrap').style.display = 'none';
+    document.getElementById('cat-new-input').value = '';
+
+    const customCats = loadCustomCats();
+    const all = [...DEFAULT_CATS, ...customCats].sort();
+    const sel = document.getElementById('cat-select');
+    sel.innerHTML = all.map(c => `<option value="${c}">${c}</option>`).join('') +
+      '<option value="__new__">＋ Add new category...</option>';
+    const cur = getTxnCat({ merchant_name: ctxTxn.merchant, personal_finance_category: null });
+    sel.value = all.includes(cur) ? cur : all[0];
+
+    catModal.style.display = 'flex';
+  });
+
+  document.getElementById('cat-select').addEventListener('change', e => {
+    document.getElementById('cat-new-wrap').style.display = e.target.value === '__new__' ? 'block' : 'none';
+    if (e.target.value === '__new__') setTimeout(() => document.getElementById('cat-new-input').focus(), 50);
+  });
+
+  document.getElementById('cat-cancel').addEventListener('click', () => { catModal.style.display = 'none'; });
+  catModal.addEventListener('click', e => { if (e.target === catModal) catModal.style.display = 'none'; });
+
+  document.getElementById('cat-confirm').addEventListener('click', () => {
+    if (!ctxTxn) return;
+    const sel = document.getElementById('cat-select');
+    let cat = sel.value;
+    if (cat === '__new__') {
+      cat = document.getElementById('cat-new-input').value.trim().toUpperCase();
+      if (!cat) return;
+      const custom = loadCustomCats();
+      if (!custom.includes(cat)) { custom.push(cat); saveCustomCats(custom); }
+    }
+    const ovr = loadCatOverrides();
+    ovr[normName(ctxTxn.merchant)] = cat;
+    saveCatOverrides(ovr);
+    catModal.style.display = 'none';
+    renderPageTxns(document.getElementById('page-txn-search').value);
+    renderCardTxns();
+    renderCategories(allTxns);
+  });
+
+  // ── Goal Modal ───────────────────────────────────────────────
+  const goalModal = document.getElementById('goal-modal');
+  let selectedGoalType   = 'category';
+  let selectedGoalPeriod = 'monthly';
+
+  document.getElementById('add-goal-btn').addEventListener('click', () => {
+    // Populate category select
+    const customCats = loadCustomCats();
+    const allCats = [...DEFAULT_CATS, ...customCats].sort();
+    document.getElementById('goal-cat-select').innerHTML = allCats.map(c => `<option value="${c}">${c}</option>`).join('');
+
+    // Reset state
+    selectedGoalType = 'category'; selectedGoalPeriod = 'monthly';
+    document.querySelectorAll('.goal-type-btn[data-type]').forEach(b => b.classList.toggle('active', b.dataset.type === 'category'));
+    document.querySelectorAll('.goal-period-btn').forEach(b => b.classList.toggle('active', b.dataset.period === 'monthly'));
+    document.getElementById('goal-cat-wrap').style.display = 'block';
+    document.getElementById('goal-merchant-wrap').style.display = 'none';
+    document.getElementById('goal-merchant-input').value = '';
+    document.getElementById('goal-budget-check').checked = false;
+    document.getElementById('goal-budget-wrap').style.display = 'none';
+    document.getElementById('goal-budget-input').value = '';
+
+    goalModal.style.display = 'flex';
+  });
+
+  document.querySelectorAll('.goal-type-btn[data-type]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedGoalType = btn.dataset.type;
+      document.querySelectorAll('.goal-type-btn[data-type]').forEach(b => b.classList.toggle('active', b === btn));
+      document.getElementById('goal-cat-wrap').style.display      = selectedGoalType === 'category' ? 'block' : 'none';
+      document.getElementById('goal-merchant-wrap').style.display = selectedGoalType === 'merchant'  ? 'block' : 'none';
+    });
+  });
+
+  document.querySelectorAll('.goal-period-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedGoalPeriod = btn.dataset.period;
+      document.querySelectorAll('.goal-period-btn').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  document.getElementById('goal-budget-check').addEventListener('change', e => {
+    document.getElementById('goal-budget-wrap').style.display = e.target.checked ? 'block' : 'none';
+  });
+
+  document.getElementById('goal-cancel').addEventListener('click', () => { goalModal.style.display = 'none'; });
+  goalModal.addEventListener('click', e => { if (e.target === goalModal) goalModal.style.display = 'none'; });
+
+  document.getElementById('goal-confirm').addEventListener('click', () => {
+    let label, target;
+    if (selectedGoalType === 'category') {
+      label  = document.getElementById('goal-cat-select').value;
+      target = label.toLowerCase();
+    } else {
+      label  = document.getElementById('goal-merchant-input').value.trim();
+      target = normName(label);
+      if (!label) return;
+    }
+
+    const budgetChecked = document.getElementById('goal-budget-check').checked;
+    const budgetVal     = parseFloat(document.getElementById('goal-budget-input').value);
+    const budget        = budgetChecked && !isNaN(budgetVal) && budgetVal > 0 ? budgetVal : null;
+
+    const goals = loadGoals();
+    goals.push({ id: Date.now(), label, target, targetType: selectedGoalType, period: selectedGoalPeriod, budget });
+    saveGoals(goals);
+    goalModal.style.display = 'none';
+
+    // Switch to Goals tab
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelector('[data-tab="goals"]').classList.add('active');
+    document.getElementById('tab-goals').classList.add('active');
+    renderGoals();
+  });
+
+  // ── Tooltip (3s hover on renamed items) ──────────────────────
+  const tooltip = document.getElementById('tooltip-box');
+  let tooltipTimer = null;
+
+  document.addEventListener('mouseover', e => {
+    const el = e.target.closest('[data-original]');
+    if (!el) return;
+    tooltipTimer = setTimeout(() => {
+      tooltip.textContent = 'Original: ' + el.dataset.original;
+      tooltip.style.display = 'block';
+      const r = el.getBoundingClientRect();
+      tooltip.style.left = r.left + 'px';
+      tooltip.style.top  = (r.bottom + 5) + 'px';
+    }, 3000);
+  });
+
+  document.addEventListener('mouseout', e => {
+    const el = e.target.closest('[data-original]');
+    if (!el) return;
+    clearTimeout(tooltipTimer);
+    tooltip.style.display = 'none';
+  });
+
+  document.getElementById('freq-modal-cancel').addEventListener('click', () => {
+    freqModal.style.display = 'none';
+  });
+
+  freqModal.addEventListener('click', e => { if (e.target === freqModal) freqModal.style.display = 'none'; });
+
+  document.querySelectorAll('.freq-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!ctxTxn) return;
+      const subs = loadManualSubs();
+      subs.push({
+        id: Date.now(),
+        merchant: ctxTxn.merchant,
+        amount: Math.abs(ctxTxn.amount),
+        frequency: btn.dataset.freq,
+        lastCharged: ctxTxn.date,
+      });
+      saveManualSubs(subs);
+      freqModal.style.display = 'none';
+      renderSubs();
+      renderFreqSpending();
+      // Switch to subscriptions tab
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelector('[data-tab="subscriptions"]').classList.add('active');
+      document.getElementById('tab-subscriptions').classList.add('active');
+    });
+  });
 
   document.getElementById('connect-btn').addEventListener('click', async () => {
     try {

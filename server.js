@@ -133,5 +133,7 @@ app.get('/api/transactions', async (req, res) => {
   }
 });
 
+app.use(express.static(path.join(__dirname)));
+
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => console.log(`Budget server → http://localhost:${PORT}`));
