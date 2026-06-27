@@ -11,6 +11,8 @@ app.use(express.json());
 
 const DATA_FILE = path.join(__dirname, 'data.json');
 const SAMPLE_FILE = path.join(__dirname, 'data.sample.json');
+const CREDIT_FILE = path.join(__dirname, 'credit.json');
+const CREDIT_SAMPLE_FILE = path.join(__dirname, 'credit.sample.json');
 
 // Use the real (gitignored) data.json on a connected machine; otherwise fall
 // back to the committed mock data so a fresh/public clone is a working demo.
@@ -18,6 +20,14 @@ function readData() {
   const file = fs.existsSync(DATA_FILE) ? DATA_FILE : SAMPLE_FILE;
   if (!fs.existsSync(file)) return {};
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return {}; }
+}
+
+// Credit-report data written by the parse-credit-report skill. Real data lives
+// in the gitignored credit.json; a public clone falls back to credit.sample.json.
+function readCredit() {
+  const file = fs.existsSync(CREDIT_FILE) ? CREDIT_FILE : CREDIT_SAMPLE_FILE;
+  if (!fs.existsSync(file)) return null;
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; }
 }
 
 function writeData(data) {
@@ -44,6 +54,11 @@ app.get('/api/status', (req, res) => {
 app.get('/api/cached', (req, res) => {
   const { access_token, cursor, ...safe } = readData();
   res.json(safe);
+});
+
+// Returns parsed credit-report data (debts/tradelines), or null if none loaded.
+app.get('/api/credit', (req, res) => {
+  res.json(readCredit());
 });
 
 app.post('/api/create-link-token', async (req, res) => {

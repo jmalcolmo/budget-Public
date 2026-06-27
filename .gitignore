@@ -1,5 +1,7 @@
 .env
 data.json
+credit.json
 node_modules/
+.DS_Store
 .vscode/
 .claude/launch.json

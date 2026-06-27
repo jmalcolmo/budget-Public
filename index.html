@@ -85,6 +85,7 @@
     .tab:nth-child(2) { width: 150px; }
     .tab:nth-child(3) { width: 140px; }
     .tab:nth-child(4) { width: 110px; }
+    .tab:nth-child(5) { width: 100px; }
 
     .tab::after {
       content: '';
@@ -98,13 +99,56 @@
     .tab:nth-child(2)::after { background: var(--yarn-rust); }
     .tab:nth-child(3)::after { background: var(--yarn-slate); }
     .tab:nth-child(4)::after { background: var(--yarn-moss); }
+    .tab:nth-child(5)::after { background: var(--yarn-mauve); }
 
     .tab.active { color: var(--text-primary); }
     .tab.active:nth-child(1) { border: 1px solid var(--yarn-ochre); border-bottom: 1px solid var(--surface); padding: 8px 16px; margin-bottom: -1px; background: var(--surface); }
     .tab.active:nth-child(2) { border: 1px solid var(--yarn-rust);  border-bottom: 1px solid var(--surface); padding: 8px 16px; margin-bottom: -1px; background: var(--surface); }
     .tab.active:nth-child(3) { border: 1px solid var(--yarn-slate); border-bottom: 1px solid var(--surface); padding: 8px 16px; margin-bottom: -1px; background: var(--surface); }
     .tab.active:nth-child(4) { border: 1px solid var(--yarn-moss);  border-bottom: 1px solid var(--surface); padding: 8px 16px; margin-bottom: -1px; background: var(--surface); }
+    .tab.active:nth-child(5) { border: 1px solid var(--yarn-mauve); border-bottom: 1px solid var(--surface); padding: 8px 16px; margin-bottom: -1px; background: var(--surface); }
     .tab.active::after { display: none; }
+
+    /* ── Credit tab ─────────────────────────────────────────── */
+    .credit-summary { display: grid; grid-template-columns: 2fr 2fr 2fr; gap: 18px; margin-bottom: 26px; }
+    .credit-card {
+      background: var(--surface); border-radius: 2px; padding: 16px 18px;
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.45);
+    }
+    .credit-card.c-debt    { border: 5px solid var(--yarn-bark);  transform: rotate(-0.3deg); }
+    .credit-card.c-due     { border: 5px solid var(--yarn-rust);  transform: rotate(0.4deg);  }
+    .credit-card.c-monthly { border: 5px solid var(--yarn-clay);  transform: rotate(-0.5deg); }
+    .credit-card .card-title { margin-bottom: 10px; }
+    .credit-big { font-family: 'DM Mono', monospace; font-weight: 500; font-size: 30px; color: var(--text-primary); line-height: 1.1; }
+    .credit-big.warn { color: var(--negative); }
+    .credit-sub { font-family: 'Crimson Pro', serif; font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+    .credit-score { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+
+    .debts-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px; }
+    .debts-list { display: flex; flex-direction: column; gap: 12px; }
+    .debt-row {
+      display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; align-items: center;
+      background: var(--surface); border-radius: 2px; padding: 13px 16px;
+      border: 4px solid var(--yarn-sage); box-shadow: 3px 3px 0 rgba(0,0,0,0.4);
+    }
+    .debt-row.late { border-color: var(--negative); }
+    .debt-row.collection { border-color: var(--yarn-mauve); }
+    .debt-creditor { font-family: 'Crimson Pro', serif; font-weight: 600; font-size: 15px; color: var(--text-primary); }
+    .debt-meta { font-family: 'Crimson Pro', serif; font-size: 11px; color: var(--text-muted); margin-top: 2px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .debt-balance { font-family: 'DM Mono', monospace; font-size: 19px; color: var(--text-primary); text-align: right; }
+    .debt-payment { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted); text-align: right; margin-top: 2px; }
+    .late-badge {
+      font-family: 'Cinzel', serif; font-size: 9px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 2px 7px; border-radius: 2px;
+      background: var(--negative); color: #f3e6df;
+    }
+    .late-badge.collection { background: var(--yarn-mauve); }
+    .late-badge.current { background: var(--positive); color: #eef2e8; }
+    .credit-empty {
+      border: 4px dashed var(--yarn-mauve); border-radius: 2px; padding: 28px 26px;
+      color: var(--text-muted); font-family: 'Crimson Pro', serif; font-size: 13px; line-height: 1.7;
+    }
+    .credit-empty code { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text-primary); background: rgba(0,0,0,0.18); padding: 1px 6px; border-radius: 2px; }
 
     .tab-panel { display: none; }
     .tab-panel.active { display: flex; flex-direction: column; flex: 1; min-height: 0; }
@@ -734,6 +778,7 @@
     <button class="tab" data-tab="transactions">Transactions</button>
     <button class="tab" data-tab="subscriptions">Subscriptions</button>
     <button class="tab" data-tab="goals">Goals</button>
+    <button class="tab" data-tab="credit">Credit</button>
   </div>
 
   <!-- Overview -->
@@ -869,6 +914,19 @@
       <div class="goals-grid" id="goals-grid">
         <span class="empty" style="grid-column:1/-1;">No goals yet. Click ＋ Add Goal to get started.</span>
       </div>
+    </div>
+  </div>
+
+  <!-- Credit Tab -->
+  <div class="tab-panel" id="tab-credit">
+    <div style="overflow-y:auto; flex:1; min-height:0; padding-right:4px;">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:18px; gap:20px;">
+        <div>
+          <div class="card-title" style="font-size:14px; letter-spacing:.08em;">Credit &amp; Debt</div>
+          <span class="muted" id="credit-source" style="font-size:11px; font-family:'Crimson Pro',serif;">—</span>
+        </div>
+      </div>
+      <div id="credit-body"></div>
     </div>
   </div>
 </div>
@@ -1969,11 +2027,119 @@
     if (allTxns.length) setTimeout(() => renderSparkline(allTxns), 50);
   }
 
+  // ── Credit / Debt ────────────────────────────────────────────
+
+  const CREDIT_TYPE_LABELS = {
+    credit_card: 'Credit card', auto_loan: 'Auto loan', student_loan: 'Student loan',
+    mortgage: 'Mortgage', personal_loan: 'Personal loan', collection: 'Collection',
+    medical: 'Medical', other: 'Account',
+  };
+
+  function renderCredit(credit) {
+    const srcEl  = document.getElementById('credit-source');
+    const bodyEl = document.getElementById('credit-body');
+
+    const accounts = credit && Array.isArray(credit.accounts) ? credit.accounts : [];
+    if (!accounts.length) {
+      srcEl.textContent = 'No credit report loaded';
+      bodyEl.innerHTML = `
+        <div class="credit-empty">
+          No credit report loaded yet.<br><br>
+          To add one, drop your credit-report PDF into the project folder and run the
+          <code>parse-credit-report</code> skill in Claude Code. It extracts your debts
+          into a local <code>credit.json</code> (gitignored — never published) and this
+          tab fills in automatically.
+        </div>`;
+      return;
+    }
+
+    srcEl.textContent = `${credit.source || 'Credit report'} · as of ${credit.reportDate ? fmtDate(credit.reportDate) : '—'}`;
+
+    // Active = anything not fully closed/paid; debt = positive balance.
+    const active = accounts.filter(a => a.status !== 'closed' && (a.balance || 0) > 0);
+    const totalDebt    = active.reduce((s, a) => s + (a.balance || 0), 0);
+    const totalPastDue = accounts.reduce((s, a) => s + (a.pastDueAmount || 0), 0);
+    const lateAccts    = accounts.filter(a => (a.daysLate || 0) > 0 || a.status === 'collection' || a.status === 'charge_off');
+    const monthlyMin   = active.reduce((s, a) => s + (a.monthlyPayment || 0), 0);
+
+    const sev = a => (a.status === 'collection' ? 1e9 : (a.daysLate || 0));
+    const sorted = [...accounts].sort((a, b) => sev(b) - sev(a) || (b.balance || 0) - (a.balance || 0));
+
+    const scoreLine = credit.score && credit.score.value
+      ? `<div class="credit-score">Score ${credit.score.value}${credit.score.model ? ' · ' + credit.score.model : ''}</div>` : '';
+
+    const rows = sorted.map(a => {
+      const late = (a.daysLate || 0) > 0;
+      const coll = a.status === 'collection' || a.status === 'charge_off';
+      const rowCls = coll ? 'collection' : (late ? 'late' : '');
+      const badge = coll
+        ? `<span class="late-badge collection">${a.status === 'charge_off' ? 'Charged off' : 'In collections'}</span>`
+        : late
+          ? `<span class="late-badge">${a.daysLate} days late</span>`
+          : `<span class="late-badge current">Current</span>`;
+
+      const typeLabel = CREDIT_TYPE_LABELS[a.type] || 'Account';
+      const meta = [
+        typeLabel,
+        a.mask || null,
+        (a.creditLimit ? `${Math.round(100 * (a.balance || 0) / a.creditLimit)}% used` : null),
+        (a.lastPaymentDate ? `last paid ${fmtDate(a.lastPaymentDate)}` : null),
+      ].filter(Boolean).join(' · ');
+
+      const pastDue = (a.pastDueAmount || 0) > 0
+        ? `<span style="color:var(--negative);">${fmt(a.pastDueAmount)} past due</span>` : '';
+      const payLine = a.monthlyPayment
+        ? `<div class="debt-payment">${fmt(a.monthlyPayment)}/mo</div>` : '';
+
+      return `
+        <div class="debt-row ${rowCls}">
+          <div>
+            <div class="debt-creditor">${a.creditor || 'Unknown creditor'}</div>
+            <div class="debt-meta">${badge}<span>${meta}</span>${pastDue}</div>
+          </div>
+          <div>
+            <div class="debt-balance">${fmt(a.balance || 0)}</div>
+            ${payLine}
+          </div>
+        </div>`;
+    }).join('');
+
+    bodyEl.innerHTML = `
+      <div class="credit-summary">
+        <div class="credit-card c-debt">
+          <div class="card-title">Total Active Debt</div>
+          <div class="credit-big">${fmt(totalDebt)}</div>
+          <div class="credit-sub">across ${active.length} account${active.length === 1 ? '' : 's'}</div>
+          ${scoreLine}
+        </div>
+        <div class="credit-card c-due">
+          <div class="card-title">Past Due</div>
+          <div class="credit-big ${totalPastDue > 0 ? 'warn' : ''}">${fmt(totalPastDue)}</div>
+          <div class="credit-sub">${lateAccts.length} delinquent account${lateAccts.length === 1 ? '' : 's'}</div>
+        </div>
+        <div class="credit-card c-monthly">
+          <div class="card-title">Monthly Minimums</div>
+          <div class="credit-big">${fmt(monthlyMin)}</div>
+          <div class="credit-sub">scheduled payments / month</div>
+        </div>
+      </div>
+      <div class="debts-head">
+        <div class="card-title" style="font-size:14px; letter-spacing:.08em;">Debts &amp; Accounts</div>
+        <span class="muted" style="font-size:11px; font-family:'Crimson Pro',serif;">delinquent first</span>
+      </div>
+      <div class="debts-list" style="margin-top:12px;">${rows}</div>`;
+  }
+
   // ── API ──────────────────────────────────────────────────────
 
   async function getCached() {
     try { return await (await fetch(`${API}/cached`)).json(); }
     catch { return {}; }
+  }
+
+  async function loadCredit() {
+    try { renderCredit(await (await fetch(`${API}/credit`)).json()); }
+    catch { renderCredit(null); }
   }
 
   async function getBalance() {
@@ -2012,6 +2178,7 @@
       if (cached.transactions?.length) {
         document.getElementById('dashboard').style.display = 'flex';
         renderAll(cached);
+        loadCredit();
       } else {
         document.getElementById('setup-screen').style.display = 'flex';
       }
@@ -2023,6 +2190,7 @@
     // Show cached data — balance is only fetched on manual refresh to avoid rate limits
     const cached = await getCached();
     if (cached.transactions) renderAll(cached);
+    loadCredit();
   }
 
   // ── Events ───────────────────────────────────────────────────

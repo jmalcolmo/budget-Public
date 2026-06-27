@@ -22,7 +22,7 @@ if (run('git status --porcelain')) fail('Working tree has uncommitted changes. C
 
 // 2. Sensitive files must never be tracked.
 const tracked = run('git ls-files').split('\n').filter(Boolean);
-const FORBIDDEN = ['data.json', '.env'];
+const FORBIDDEN = ['data.json', 'credit.json', '.env'];
 const leaked = tracked.filter(f => FORBIDDEN.includes(f));
 if (leaked.length) fail(`Sensitive file(s) are tracked: ${leaked.join(', ')}. Remove with: git rm --cached <file>`);
 

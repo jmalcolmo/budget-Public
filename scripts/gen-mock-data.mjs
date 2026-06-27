@@ -12,6 +12,7 @@ import { dirname, join } from 'path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, '..', 'data.sample.json');
+const CREDIT_OUT = join(__dirname, '..', 'credit.sample.json');
 
 // ── deterministic RNG (mulberry32) ──────────────────────────────
 let _s = 0x9e3779b9;
@@ -111,3 +112,58 @@ const data = {
 
 writeFileSync(OUT, JSON.stringify(data, null, 2));
 console.log(`Wrote ${OUT} — ${txns.length} transactions, ${accounts.length} accounts.`);
+
+// ── Mock credit report ──────────────────────────────────────────
+// Fake tradelines for the PUBLIC demo, mirroring the schema the
+// parse-credit-report skill writes to the real (gitignored) credit.json.
+// A mix of current, delinquent, and collection accounts so the Credit
+// tab demonstrates every state. No real account info.
+const ago = days => { const d = new Date(today); d.setDate(d.getDate() - days); return dstr(d); };
+
+const credit = {
+  generatedAt: new Date().toISOString(),
+  source: 'Demo Bureau (mock)',
+  reportDate: ago(5),
+  score: { value: 648, model: 'VantageScore 3.0' },
+  accounts: [
+    {
+      creditor: 'Capital One', type: 'credit_card', mask: '****4021',
+      status: 'open', balance: 1240.55, creditLimit: 2000, monthlyPayment: 41,
+      pastDueAmount: 0, daysLate: 0, paymentStatus: 'current',
+      lastPaymentDate: ago(12), dateOpened: '2021-03-14',
+    },
+    {
+      creditor: 'Synchrony / Amazon Store Card', type: 'credit_card', mask: '****8870',
+      status: 'open', balance: 684.10, creditLimit: 1000, monthlyPayment: 35,
+      pastDueAmount: 35, daysLate: 34, paymentStatus: '30',
+      lastPaymentDate: ago(64), dateOpened: '2022-11-02',
+    },
+    {
+      creditor: 'Ally Auto', type: 'auto_loan', mask: '****1192',
+      status: 'open', balance: 14210.00, creditLimit: null, monthlyPayment: 389,
+      pastDueAmount: 0, daysLate: 0, paymentStatus: 'current',
+      lastPaymentDate: ago(9), dateOpened: '2023-06-20',
+    },
+    {
+      creditor: 'Navient', type: 'student_loan', mask: '****5530',
+      status: 'open', balance: 8640.00, creditLimit: null, monthlyPayment: 0,
+      pastDueAmount: 0, daysLate: 0, paymentStatus: 'current',
+      lastPaymentDate: null, dateOpened: '2019-09-01',
+    },
+    {
+      creditor: 'Discover', type: 'credit_card', mask: '****2218',
+      status: 'open', balance: 92.40, creditLimit: 1500, monthlyPayment: 25,
+      pastDueAmount: 0, daysLate: 0, paymentStatus: 'current',
+      lastPaymentDate: ago(20), dateOpened: '2020-01-30',
+    },
+    {
+      creditor: 'Midland Credit Management', type: 'collection', mask: '****7741',
+      status: 'collection', balance: 420.00, creditLimit: null, monthlyPayment: null,
+      pastDueAmount: 420.00, daysLate: 187, paymentStatus: 'collection',
+      lastPaymentDate: null, dateOpened: '2024-02-15',
+    },
+  ],
+};
+
+writeFileSync(CREDIT_OUT, JSON.stringify(credit, null, 2));
+console.log(`Wrote ${CREDIT_OUT} — ${credit.accounts.length} credit accounts.`);
