@@ -1,0 +1,3591 @@
+{
+  "access_token": "access-sandbox-demo-0000",
+  "item_id": "demo-item-0000",
+  "cursor": "demo-cursor",
+  "accounts": [
+    {
+      "account_id": "demo-checking-0001",
+      "name": "EVERYDAY CHECKING",
+      "official_name": "DEMO EVERYDAY CHECKING",
+      "mask": "0000",
+      "type": "depository",
+      "subtype": "checking",
+      "balances": {
+        "available": 142.87,
+        "current": 168.42,
+        "iso_currency_code": "USD",
+        "limit": null
+      }
+    },
+    {
+      "account_id": "demo-savings-0002",
+      "name": "WAY2SAVE SAVINGS",
+      "official_name": "DEMO WAY2SAVE SAVINGS",
+      "mask": "1111",
+      "type": "depository",
+      "subtype": "savings",
+      "balances": {
+        "available": 305,
+        "current": 305,
+        "iso_currency_code": "USD",
+        "limit": null
+      }
+    }
+  ],
+  "transactions": [
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -75.3,
+      "date": "2026-06-26",
+      "authorized_date": "2026-06-26",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00000",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 17.9,
+      "date": "2026-06-26",
+      "authorized_date": "2026-06-26",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00076",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -115.9,
+      "date": "2026-06-25",
+      "authorized_date": "2026-06-25",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00001",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.62,
+      "date": "2026-06-25",
+      "authorized_date": "2026-06-25",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00077",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -85.05,
+      "date": "2026-06-24",
+      "authorized_date": "2026-06-24",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00002",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.51,
+      "date": "2026-06-24",
+      "authorized_date": "2026-06-24",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00078",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -93.32,
+      "date": "2026-06-23",
+      "authorized_date": "2026-06-23",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00003",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -97.37,
+      "date": "2026-06-22",
+      "authorized_date": "2026-06-22",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00004",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 15.49,
+      "date": "2026-06-22",
+      "authorized_date": "2026-06-22",
+      "name": "StreamFlix",
+      "merchant_name": "StreamFlix",
+      "personal_finance_category": {
+        "primary": "ENTERTAINMENT",
+        "detailed": "ENTERTAINMENT_STREAMING",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00072",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 6.18,
+      "date": "2026-06-22",
+      "authorized_date": "2026-06-22",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00079",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 25.04,
+      "date": "2026-06-22",
+      "authorized_date": "2026-06-22",
+      "name": "Pharmacy Plus",
+      "merchant_name": "Pharmacy Plus",
+      "personal_finance_category": {
+        "primary": "PERSONAL_CARE",
+        "detailed": "PERSONAL_CARE_PHARMACIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00080",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 39.49,
+      "date": "2026-06-21",
+      "authorized_date": "2026-06-21",
+      "name": "Greenfield Market",
+      "merchant_name": "Greenfield Market",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_GROCERIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00081",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 14.31,
+      "date": "2026-06-20",
+      "authorized_date": "2026-06-20",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00082",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 62.96,
+      "date": "2026-06-20",
+      "authorized_date": "2026-06-20",
+      "name": "Greenfield Market",
+      "merchant_name": "Greenfield Market",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_GROCERIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00083",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -85.36,
+      "date": "2026-06-19",
+      "authorized_date": "2026-06-19",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00005",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 51.4,
+      "date": "2026-06-19",
+      "authorized_date": "2026-06-19",
+      "name": "Greenfield Market",
+      "merchant_name": "Greenfield Market",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_GROCERIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00084",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 65,
+      "date": "2026-06-18",
+      "authorized_date": "2026-06-18",
+      "name": "CARRIER PHONE BILL",
+      "merchant_name": "Phone Bill",
+      "personal_finance_category": {
+        "primary": "RENT_AND_UTILITIES",
+        "detailed": "RENT_AND_UTILITIES_TELEPHONE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00069",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.44,
+      "date": "2026-06-18",
+      "authorized_date": "2026-06-18",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00085",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 50.84,
+      "date": "2026-06-18",
+      "authorized_date": "2026-06-18",
+      "name": "Greenfield Market",
+      "merchant_name": "Greenfield Market",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_GROCERIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00086",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -75.12,
+      "date": "2026-06-17",
+      "authorized_date": "2026-06-17",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00006",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 6.05,
+      "date": "2026-06-17",
+      "authorized_date": "2026-06-17",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00087",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 15.06,
+      "date": "2026-06-17",
+      "authorized_date": "2026-06-17",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00088",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -83.09,
+      "date": "2026-06-16",
+      "authorized_date": "2026-06-16",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00007",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.19,
+      "date": "2026-06-16",
+      "authorized_date": "2026-06-16",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00089",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.67,
+      "date": "2026-06-16",
+      "authorized_date": "2026-06-16",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00090",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -79.6,
+      "date": "2026-06-15",
+      "authorized_date": "2026-06-15",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00008",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 11.99,
+      "date": "2026-06-15",
+      "authorized_date": "2026-06-15",
+      "name": "Spotify USA",
+      "merchant_name": "Spotify",
+      "personal_finance_category": {
+        "primary": "ENTERTAINMENT",
+        "detailed": "ENTERTAINMENT_STREAMING",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00066",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.37,
+      "date": "2026-06-15",
+      "authorized_date": "2026-06-15",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00091",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 14.18,
+      "date": "2026-06-15",
+      "authorized_date": "2026-06-15",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00092",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 22.31,
+      "date": "2026-06-14",
+      "authorized_date": "2026-06-14",
+      "name": "Rivertown General Store",
+      "merchant_name": "Rivertown General Store",
+      "personal_finance_category": {
+        "primary": "GENERAL_MERCHANDISE",
+        "detailed": "GENERAL_MERCHANDISE_SUPERSTORES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00093",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -117.85,
+      "date": "2026-06-12",
+      "authorized_date": "2026-06-12",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00009",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 68.56,
+      "date": "2026-06-12",
+      "authorized_date": "2026-06-12",
+      "name": "Greenfield Market",
+      "merchant_name": "Greenfield Market",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_GROCERIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00094",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 47.35,
+      "date": "2026-06-12",
+      "authorized_date": "2026-06-12",
+      "name": "Rivertown General Store",
+      "merchant_name": "Rivertown General Store",
+      "personal_finance_category": {
+        "primary": "GENERAL_MERCHANDISE",
+        "detailed": "GENERAL_MERCHANDISE_SUPERSTORES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00095",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -110.63,
+      "date": "2026-06-11",
+      "authorized_date": "2026-06-11",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00010",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.15,
+      "date": "2026-06-11",
+      "authorized_date": "2026-06-11",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00096",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.74,
+      "date": "2026-06-10",
+      "authorized_date": "2026-06-10",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00097",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 12.92,
+      "date": "2026-06-10",
+      "authorized_date": "2026-06-10",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00098",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.36,
+      "date": "2026-06-09",
+      "authorized_date": "2026-06-09",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00099",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -82.62,
+      "date": "2026-06-08",
+      "authorized_date": "2026-06-08",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00011",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.53,
+      "date": "2026-06-08",
+      "authorized_date": "2026-06-08",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00100",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.93,
+      "date": "2026-06-07",
+      "authorized_date": "2026-06-07",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00101",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.12,
+      "date": "2026-06-06",
+      "authorized_date": "2026-06-06",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00102",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 12.27,
+      "date": "2026-06-06",
+      "authorized_date": "2026-06-06",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00103",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -119.07,
+      "date": "2026-06-05",
+      "authorized_date": "2026-06-05",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00012",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.33,
+      "date": "2026-06-05",
+      "authorized_date": "2026-06-05",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00104",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 3,
+      "date": "2026-06-05",
+      "authorized_date": "2026-06-05",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00105",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -112.48,
+      "date": "2026-06-04",
+      "authorized_date": "2026-06-04",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00013",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -94.6,
+      "date": "2026-06-03",
+      "authorized_date": "2026-06-03",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00014",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 70.73,
+      "date": "2026-06-03",
+      "authorized_date": "2026-06-03",
+      "name": "Greenfield Market",
+      "merchant_name": "Greenfield Market",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_GROCERIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00106",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -107.23,
+      "date": "2026-06-02",
+      "authorized_date": "2026-06-02",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00015",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -87.72,
+      "date": "2026-06-01",
+      "authorized_date": "2026-06-01",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00016",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 1200,
+      "date": "2026-06-01",
+      "authorized_date": "2026-06-01",
+      "name": "RECURRING PAYMENT FLEX FINANCE GETFLEX.COM",
+      "merchant_name": "Flex",
+      "personal_finance_category": {
+        "primary": "RENT_AND_UTILITIES",
+        "detailed": "RENT_AND_UTILITIES_RENT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00063",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.17,
+      "date": "2026-06-01",
+      "authorized_date": "2026-06-01",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00107",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 6.32,
+      "date": "2026-05-31",
+      "authorized_date": "2026-05-31",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00108",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.89,
+      "date": "2026-05-31",
+      "authorized_date": "2026-05-31",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00109",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -119.02,
+      "date": "2026-05-29",
+      "authorized_date": "2026-05-29",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00017",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 11.1,
+      "date": "2026-05-29",
+      "authorized_date": "2026-05-29",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00110",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -73.6,
+      "date": "2026-05-28",
+      "authorized_date": "2026-05-28",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00018",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 16.95,
+      "date": "2026-05-28",
+      "authorized_date": "2026-05-28",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00111",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -83.31,
+      "date": "2026-05-27",
+      "authorized_date": "2026-05-27",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00019",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.61,
+      "date": "2026-05-27",
+      "authorized_date": "2026-05-27",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00112",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 12.26,
+      "date": "2026-05-27",
+      "authorized_date": "2026-05-27",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00113",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -72.19,
+      "date": "2026-05-26",
+      "authorized_date": "2026-05-26",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00020",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.77,
+      "date": "2026-05-26",
+      "authorized_date": "2026-05-26",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00114",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.23,
+      "date": "2026-05-25",
+      "authorized_date": "2026-05-25",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00115",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 16.86,
+      "date": "2026-05-24",
+      "authorized_date": "2026-05-24",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00116",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 6.22,
+      "date": "2026-05-23",
+      "authorized_date": "2026-05-23",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00117",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 15.79,
+      "date": "2026-05-23",
+      "authorized_date": "2026-05-23",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00118",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -77.68,
+      "date": "2026-05-22",
+      "authorized_date": "2026-05-22",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00021",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 15.49,
+      "date": "2026-05-22",
+      "authorized_date": "2026-05-22",
+      "name": "StreamFlix",
+      "merchant_name": "StreamFlix",
+      "personal_finance_category": {
+        "primary": "ENTERTAINMENT",
+        "detailed": "ENTERTAINMENT_STREAMING",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00073",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 30.99,
+      "date": "2026-05-22",
+      "authorized_date": "2026-05-22",
+      "name": "Rivertown General Store",
+      "merchant_name": "Rivertown General Store",
+      "personal_finance_category": {
+        "primary": "GENERAL_MERCHANDISE",
+        "detailed": "GENERAL_MERCHANDISE_SUPERSTORES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00119",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -103.73,
+      "date": "2026-05-21",
+      "authorized_date": "2026-05-21",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00022",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 6.41,
+      "date": "2026-05-21",
+      "authorized_date": "2026-05-21",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00120",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 11.36,
+      "date": "2026-05-21",
+      "authorized_date": "2026-05-21",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00121",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -78.99,
+      "date": "2026-05-20",
+      "authorized_date": "2026-05-20",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00023",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 17.89,
+      "date": "2026-05-20",
+      "authorized_date": "2026-05-20",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00122",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -95.55,
+      "date": "2026-05-19",
+      "authorized_date": "2026-05-19",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00024",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.71,
+      "date": "2026-05-19",
+      "authorized_date": "2026-05-19",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00123",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.51,
+      "date": "2026-05-19",
+      "authorized_date": "2026-05-19",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00124",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -93.87,
+      "date": "2026-05-18",
+      "authorized_date": "2026-05-18",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00025",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 65,
+      "date": "2026-05-18",
+      "authorized_date": "2026-05-18",
+      "name": "CARRIER PHONE BILL",
+      "merchant_name": "Phone Bill",
+      "personal_finance_category": {
+        "primary": "RENT_AND_UTILITIES",
+        "detailed": "RENT_AND_UTILITIES_TELEPHONE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00070",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.1,
+      "date": "2026-05-16",
+      "authorized_date": "2026-05-16",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00125",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 62.99,
+      "date": "2026-05-16",
+      "authorized_date": "2026-05-16",
+      "name": "Greenfield Market",
+      "merchant_name": "Greenfield Market",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_GROCERIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00126",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 11.99,
+      "date": "2026-05-15",
+      "authorized_date": "2026-05-15",
+      "name": "Spotify USA",
+      "merchant_name": "Spotify",
+      "personal_finance_category": {
+        "primary": "ENTERTAINMENT",
+        "detailed": "ENTERTAINMENT_STREAMING",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00067",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -76.95,
+      "date": "2026-05-14",
+      "authorized_date": "2026-05-14",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00026",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 12.43,
+      "date": "2026-05-14",
+      "authorized_date": "2026-05-14",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00127",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.15,
+      "date": "2026-05-13",
+      "authorized_date": "2026-05-13",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00128",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 17.19,
+      "date": "2026-05-13",
+      "authorized_date": "2026-05-13",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00129",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -118.75,
+      "date": "2026-05-12",
+      "authorized_date": "2026-05-12",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00027",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.62,
+      "date": "2026-05-12",
+      "authorized_date": "2026-05-12",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00130",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 15.31,
+      "date": "2026-05-12",
+      "authorized_date": "2026-05-12",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00131",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -92.74,
+      "date": "2026-05-11",
+      "authorized_date": "2026-05-11",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00028",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 6.35,
+      "date": "2026-05-11",
+      "authorized_date": "2026-05-11",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00132",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 70.35,
+      "date": "2026-05-11",
+      "authorized_date": "2026-05-11",
+      "name": "Greenfield Market",
+      "merchant_name": "Greenfield Market",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_GROCERIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00133",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.63,
+      "date": "2026-05-11",
+      "authorized_date": "2026-05-11",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00134",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.09,
+      "date": "2026-05-10",
+      "authorized_date": "2026-05-10",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00135",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.44,
+      "date": "2026-05-09",
+      "authorized_date": "2026-05-09",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00136",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -99.35,
+      "date": "2026-05-08",
+      "authorized_date": "2026-05-08",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00029",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.87,
+      "date": "2026-05-08",
+      "authorized_date": "2026-05-08",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00137",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 29.76,
+      "date": "2026-05-07",
+      "authorized_date": "2026-05-07",
+      "name": "Rivertown General Store",
+      "merchant_name": "Rivertown General Store",
+      "personal_finance_category": {
+        "primary": "GENERAL_MERCHANDISE",
+        "detailed": "GENERAL_MERCHANDISE_SUPERSTORES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00138",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -80.56,
+      "date": "2026-05-06",
+      "authorized_date": "2026-05-06",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00030",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -116.23,
+      "date": "2026-05-05",
+      "authorized_date": "2026-05-05",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00031",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.08,
+      "date": "2026-05-05",
+      "authorized_date": "2026-05-05",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00139",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -111.67,
+      "date": "2026-05-04",
+      "authorized_date": "2026-05-04",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00032",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 6,
+      "date": "2026-05-04",
+      "authorized_date": "2026-05-04",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00140",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.88,
+      "date": "2026-05-03",
+      "authorized_date": "2026-05-03",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00141",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.79,
+      "date": "2026-05-02",
+      "authorized_date": "2026-05-02",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00142",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 61.24,
+      "date": "2026-05-02",
+      "authorized_date": "2026-05-02",
+      "name": "Greenfield Market",
+      "merchant_name": "Greenfield Market",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_GROCERIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00143",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -78.43,
+      "date": "2026-05-01",
+      "authorized_date": "2026-05-01",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00033",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 1200,
+      "date": "2026-05-01",
+      "authorized_date": "2026-05-01",
+      "name": "RECURRING PAYMENT FLEX FINANCE GETFLEX.COM",
+      "merchant_name": "Flex",
+      "personal_finance_category": {
+        "primary": "RENT_AND_UTILITIES",
+        "detailed": "RENT_AND_UTILITIES_RENT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00064",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.53,
+      "date": "2026-05-01",
+      "authorized_date": "2026-05-01",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00144",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.95,
+      "date": "2026-05-01",
+      "authorized_date": "2026-05-01",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00145",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -90.47,
+      "date": "2026-04-30",
+      "authorized_date": "2026-04-30",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00034",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.03,
+      "date": "2026-04-30",
+      "authorized_date": "2026-04-30",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00146",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -86.84,
+      "date": "2026-04-29",
+      "authorized_date": "2026-04-29",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00035",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.23,
+      "date": "2026-04-29",
+      "authorized_date": "2026-04-29",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00147",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -94.11,
+      "date": "2026-04-28",
+      "authorized_date": "2026-04-28",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00036",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.83,
+      "date": "2026-04-28",
+      "authorized_date": "2026-04-28",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00148",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.59,
+      "date": "2026-04-28",
+      "authorized_date": "2026-04-28",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00149",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -100.72,
+      "date": "2026-04-27",
+      "authorized_date": "2026-04-27",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00037",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.42,
+      "date": "2026-04-27",
+      "authorized_date": "2026-04-27",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00150",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.52,
+      "date": "2026-04-26",
+      "authorized_date": "2026-04-26",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00151",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 12.96,
+      "date": "2026-04-26",
+      "authorized_date": "2026-04-26",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00152",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 41.89,
+      "date": "2026-04-26",
+      "authorized_date": "2026-04-26",
+      "name": "Pharmacy Plus",
+      "merchant_name": "Pharmacy Plus",
+      "personal_finance_category": {
+        "primary": "PERSONAL_CARE",
+        "detailed": "PERSONAL_CARE_PHARMACIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00153",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.71,
+      "date": "2026-04-25",
+      "authorized_date": "2026-04-25",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00154",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -74.85,
+      "date": "2026-04-24",
+      "authorized_date": "2026-04-24",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00038",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.85,
+      "date": "2026-04-24",
+      "authorized_date": "2026-04-24",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00155",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 15.98,
+      "date": "2026-04-24",
+      "authorized_date": "2026-04-24",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00156",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -108.76,
+      "date": "2026-04-23",
+      "authorized_date": "2026-04-23",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00039",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.75,
+      "date": "2026-04-23",
+      "authorized_date": "2026-04-23",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00157",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 15.49,
+      "date": "2026-04-22",
+      "authorized_date": "2026-04-22",
+      "name": "StreamFlix",
+      "merchant_name": "StreamFlix",
+      "personal_finance_category": {
+        "primary": "ENTERTAINMENT",
+        "detailed": "ENTERTAINMENT_STREAMING",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00074",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.98,
+      "date": "2026-04-22",
+      "authorized_date": "2026-04-22",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00158",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.91,
+      "date": "2026-04-22",
+      "authorized_date": "2026-04-22",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00159",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 25.12,
+      "date": "2026-04-22",
+      "authorized_date": "2026-04-22",
+      "name": "Pharmacy Plus",
+      "merchant_name": "Pharmacy Plus",
+      "personal_finance_category": {
+        "primary": "PERSONAL_CARE",
+        "detailed": "PERSONAL_CARE_PHARMACIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00160",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -82.55,
+      "date": "2026-04-21",
+      "authorized_date": "2026-04-21",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00040",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.06,
+      "date": "2026-04-21",
+      "authorized_date": "2026-04-21",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00161",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -103.65,
+      "date": "2026-04-20",
+      "authorized_date": "2026-04-20",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00041",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 6.35,
+      "date": "2026-04-20",
+      "authorized_date": "2026-04-20",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00162",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.5,
+      "date": "2026-04-20",
+      "authorized_date": "2026-04-20",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00163",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 34.03,
+      "date": "2026-04-20",
+      "authorized_date": "2026-04-20",
+      "name": "Pharmacy Plus",
+      "merchant_name": "Pharmacy Plus",
+      "personal_finance_category": {
+        "primary": "PERSONAL_CARE",
+        "detailed": "PERSONAL_CARE_PHARMACIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00164",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 6.4,
+      "date": "2026-04-19",
+      "authorized_date": "2026-04-19",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00165",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 65,
+      "date": "2026-04-18",
+      "authorized_date": "2026-04-18",
+      "name": "CARRIER PHONE BILL",
+      "merchant_name": "Phone Bill",
+      "personal_finance_category": {
+        "primary": "RENT_AND_UTILITIES",
+        "detailed": "RENT_AND_UTILITIES_TELEPHONE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00071",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 11.82,
+      "date": "2026-04-18",
+      "authorized_date": "2026-04-18",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00166",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.71,
+      "date": "2026-04-18",
+      "authorized_date": "2026-04-18",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00167",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -115.51,
+      "date": "2026-04-17",
+      "authorized_date": "2026-04-17",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00042",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -109.57,
+      "date": "2026-04-16",
+      "authorized_date": "2026-04-16",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00043",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 12.22,
+      "date": "2026-04-16",
+      "authorized_date": "2026-04-16",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00168",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 67.76,
+      "date": "2026-04-16",
+      "authorized_date": "2026-04-16",
+      "name": "Greenfield Market",
+      "merchant_name": "Greenfield Market",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_GROCERIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00169",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -89.93,
+      "date": "2026-04-15",
+      "authorized_date": "2026-04-15",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00044",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 11.99,
+      "date": "2026-04-15",
+      "authorized_date": "2026-04-15",
+      "name": "Spotify USA",
+      "merchant_name": "Spotify",
+      "personal_finance_category": {
+        "primary": "ENTERTAINMENT",
+        "detailed": "ENTERTAINMENT_STREAMING",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00068",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.38,
+      "date": "2026-04-15",
+      "authorized_date": "2026-04-15",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00170",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -111.2,
+      "date": "2026-04-14",
+      "authorized_date": "2026-04-14",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00045",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.91,
+      "date": "2026-04-14",
+      "authorized_date": "2026-04-14",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00171",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -86.8,
+      "date": "2026-04-13",
+      "authorized_date": "2026-04-13",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00046",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.54,
+      "date": "2026-04-13",
+      "authorized_date": "2026-04-13",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00172",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 17.35,
+      "date": "2026-04-13",
+      "authorized_date": "2026-04-13",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00173",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.75,
+      "date": "2026-04-13",
+      "authorized_date": "2026-04-13",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00174",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 72.3,
+      "date": "2026-04-11",
+      "authorized_date": "2026-04-11",
+      "name": "Greenfield Market",
+      "merchant_name": "Greenfield Market",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_GROCERIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00175",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 21.84,
+      "date": "2026-04-11",
+      "authorized_date": "2026-04-11",
+      "name": "Rivertown General Store",
+      "merchant_name": "Rivertown General Store",
+      "personal_finance_category": {
+        "primary": "GENERAL_MERCHANDISE",
+        "detailed": "GENERAL_MERCHANDISE_SUPERSTORES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00176",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -106.57,
+      "date": "2026-04-10",
+      "authorized_date": "2026-04-10",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00047",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -111.5,
+      "date": "2026-04-09",
+      "authorized_date": "2026-04-09",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00048",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.06,
+      "date": "2026-04-09",
+      "authorized_date": "2026-04-09",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00177",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -93.92,
+      "date": "2026-04-08",
+      "authorized_date": "2026-04-08",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00049",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.74,
+      "date": "2026-04-08",
+      "authorized_date": "2026-04-08",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00178",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 56.21,
+      "date": "2026-04-08",
+      "authorized_date": "2026-04-08",
+      "name": "Greenfield Market",
+      "merchant_name": "Greenfield Market",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_GROCERIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00179",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -98.99,
+      "date": "2026-04-07",
+      "authorized_date": "2026-04-07",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00050",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 12.02,
+      "date": "2026-04-07",
+      "authorized_date": "2026-04-07",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00180",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.89,
+      "date": "2026-04-07",
+      "authorized_date": "2026-04-07",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00181",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -88.74,
+      "date": "2026-04-06",
+      "authorized_date": "2026-04-06",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00051",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.88,
+      "date": "2026-04-06",
+      "authorized_date": "2026-04-06",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00182",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 47.73,
+      "date": "2026-04-06",
+      "authorized_date": "2026-04-06",
+      "name": "Greenfield Market",
+      "merchant_name": "Greenfield Market",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_GROCERIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00183",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.64,
+      "date": "2026-04-05",
+      "authorized_date": "2026-04-05",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00184",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 6.46,
+      "date": "2026-04-04",
+      "authorized_date": "2026-04-04",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00185",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.84,
+      "date": "2026-04-04",
+      "authorized_date": "2026-04-04",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00186",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -71.74,
+      "date": "2026-04-03",
+      "authorized_date": "2026-04-03",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00052",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.19,
+      "date": "2026-04-03",
+      "authorized_date": "2026-04-03",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00187",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 12.23,
+      "date": "2026-04-03",
+      "authorized_date": "2026-04-03",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00188",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -115.81,
+      "date": "2026-04-02",
+      "authorized_date": "2026-04-02",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00053",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 6.42,
+      "date": "2026-04-02",
+      "authorized_date": "2026-04-02",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00189",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 11.33,
+      "date": "2026-04-02",
+      "authorized_date": "2026-04-02",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00190",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -115.55,
+      "date": "2026-04-01",
+      "authorized_date": "2026-04-01",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00054",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 1200,
+      "date": "2026-04-01",
+      "authorized_date": "2026-04-01",
+      "name": "RECURRING PAYMENT FLEX FINANCE GETFLEX.COM",
+      "merchant_name": "Flex",
+      "personal_finance_category": {
+        "primary": "RENT_AND_UTILITIES",
+        "detailed": "RENT_AND_UTILITIES_RENT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00065",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.17,
+      "date": "2026-04-01",
+      "authorized_date": "2026-04-01",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00191",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.53,
+      "date": "2026-04-01",
+      "authorized_date": "2026-04-01",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00192",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -98.3,
+      "date": "2026-03-31",
+      "authorized_date": "2026-03-31",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00055",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.68,
+      "date": "2026-03-31",
+      "authorized_date": "2026-03-31",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00193",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 26.5,
+      "date": "2026-03-31",
+      "authorized_date": "2026-03-31",
+      "name": "Rivertown General Store",
+      "merchant_name": "Rivertown General Store",
+      "personal_finance_category": {
+        "primary": "GENERAL_MERCHANDISE",
+        "detailed": "GENERAL_MERCHANDISE_SUPERSTORES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00194",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -83.76,
+      "date": "2026-03-30",
+      "authorized_date": "2026-03-30",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00056",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.36,
+      "date": "2026-03-30",
+      "authorized_date": "2026-03-30",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00195",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 30,
+      "date": "2026-03-30",
+      "authorized_date": "2026-03-30",
+      "name": "Greenfield Market",
+      "merchant_name": "Greenfield Market",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_GROCERIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00196",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 26.19,
+      "date": "2026-03-30",
+      "authorized_date": "2026-03-30",
+      "name": "Rivertown General Store",
+      "merchant_name": "Rivertown General Store",
+      "personal_finance_category": {
+        "primary": "GENERAL_MERCHANDISE",
+        "detailed": "GENERAL_MERCHANDISE_SUPERSTORES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00197",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 6.21,
+      "date": "2026-03-29",
+      "authorized_date": "2026-03-29",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00198",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 15.56,
+      "date": "2026-03-29",
+      "authorized_date": "2026-03-29",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00199",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -76.26,
+      "date": "2026-03-27",
+      "authorized_date": "2026-03-27",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00057",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -84.79,
+      "date": "2026-03-26",
+      "authorized_date": "2026-03-26",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00058",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 13.51,
+      "date": "2026-03-26",
+      "authorized_date": "2026-03-26",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00200",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -90.89,
+      "date": "2026-03-25",
+      "authorized_date": "2026-03-25",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00059",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.81,
+      "date": "2026-03-25",
+      "authorized_date": "2026-03-25",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00201",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -105.55,
+      "date": "2026-03-24",
+      "authorized_date": "2026-03-24",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00060",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 14.23,
+      "date": "2026-03-24",
+      "authorized_date": "2026-03-24",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00202",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.51,
+      "date": "2026-03-24",
+      "authorized_date": "2026-03-24",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00203",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -89.47,
+      "date": "2026-03-23",
+      "authorized_date": "2026-03-23",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00061",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 40.28,
+      "date": "2026-03-23",
+      "authorized_date": "2026-03-23",
+      "name": "Greenfield Market",
+      "merchant_name": "Greenfield Market",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_GROCERIES",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00204",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 2.89,
+      "date": "2026-03-23",
+      "authorized_date": "2026-03-23",
+      "name": "City Transit",
+      "merchant_name": "City Transit",
+      "personal_finance_category": {
+        "primary": "TRANSPORTATION",
+        "detailed": "TRANSPORTATION_PUBLIC_TRANSIT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00205",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 15.49,
+      "date": "2026-03-22",
+      "authorized_date": "2026-03-22",
+      "name": "StreamFlix",
+      "merchant_name": "StreamFlix",
+      "personal_finance_category": {
+        "primary": "ENTERTAINMENT",
+        "detailed": "ENTERTAINMENT_STREAMING",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00075",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 4.83,
+      "date": "2026-03-22",
+      "authorized_date": "2026-03-22",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00206",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": -70.18,
+      "date": "2026-03-20",
+      "authorized_date": "2026-03-20",
+      "name": "DailyPay",
+      "merchant_name": "DailyPay",
+      "personal_finance_category": {
+        "primary": "LOAN_DISBURSEMENTS",
+        "detailed": "LOAN_DISBURSEMENTS_DISTRIBUTION",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00062",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 5.33,
+      "date": "2026-03-20",
+      "authorized_date": "2026-03-20",
+      "name": "Daily Grind Coffee",
+      "merchant_name": "Daily Grind Coffee",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_COFFEE",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00207",
+      "iso_currency_code": "USD"
+    },
+    {
+      "account_id": "demo-checking-0001",
+      "amount": 16.38,
+      "date": "2026-03-20",
+      "authorized_date": "2026-03-20",
+      "name": "Corner Deli",
+      "merchant_name": "Corner Deli",
+      "personal_finance_category": {
+        "primary": "FOOD_AND_DRINK",
+        "detailed": "FOOD_AND_DRINK_RESTAURANT",
+        "confidence_level": "HIGH"
+      },
+      "payment_channel": "in store",
+      "pending": false,
+      "transaction_id": "demo-txn-00208",
+      "iso_currency_code": "USD"
+    }
+  ],
+  "lastSynced": "2026-06-27T22:58:29.580Z"
+}

@@ -1746,10 +1746,13 @@
 
   function seedBillsIfNeeded() {
     if (loadBills() !== null) return; // already initialised (even an empty array counts)
+    // Generic example bills so a fresh install (and the public demo) shows the
+    // Bills card populated. Edit these in the UI — your real bills live only in
+    // this browser's localStorage, never in the committed source.
     saveBills([
-      { id: 1, name: 'Flex rent (1st)', amount: 695, dueDay: 1,  category: 'RENT' },
-      { id: 2, name: 'Flex rent (2nd)', amount: 512, dueDay: 17, category: 'RENT' },
-      { id: 3, name: 'Flex membership', amount: 7.99, dueDay: 15, category: 'BANK FEES' },
+      { id: 1, name: 'Rent (Flex)', amount: 1200,  dueDay: 1,  category: 'RENT' },
+      { id: 2, name: 'Phone Bill',  amount: 65,    dueDay: 18, category: 'UTILITIES' },
+      { id: 3, name: 'Spotify',     amount: 11.99, dueDay: 15, category: 'ENTERTAINMENT' },
     ]);
   }
 

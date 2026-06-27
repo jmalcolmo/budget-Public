@@ -10,10 +10,14 @@ app.use(cors());
 app.use(express.json());
 
 const DATA_FILE = path.join(__dirname, 'data.json');
+const SAMPLE_FILE = path.join(__dirname, 'data.sample.json');
 
+// Use the real (gitignored) data.json on a connected machine; otherwise fall
+// back to the committed mock data so a fresh/public clone is a working demo.
 function readData() {
-  if (!fs.existsSync(DATA_FILE)) return {};
-  try { return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')); } catch { return {}; }
+  const file = fs.existsSync(DATA_FILE) ? DATA_FILE : SAMPLE_FILE;
+  if (!fs.existsSync(file)) return {};
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return {}; }
 }
 
 function writeData(data) {
