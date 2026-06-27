@@ -154,49 +154,35 @@
 
     /* ── Card Placement & Borders (pixel-double-frame) ─────── */
     .card-balance  {
-      grid-column: span 2;
+      grid-column: span 3;
       border: 2px solid var(--yarn-ochre);
-      box-shadow: 0 0 0 1px var(--yarn-ochre), 5px 5px 0 #000;
-      transform: rotate(-0.3deg);
-    }
+      box-shadow: 0 0 0 1px var(--yarn-ochre), 5px 5px 0 #000;    }
     .card-saved    {
       grid-column: span 2;
       border: 2px solid var(--yarn-moss);
-      box-shadow: 0 0 0 1px var(--yarn-moss), 5px 5px 0 #000;
-      transform: rotate(0.4deg);
-    }
+      box-shadow: 0 0 0 1px var(--yarn-moss), 5px 5px 0 #000;    }
     .card-upcoming {
       grid-column: span 2;
       border: 2px solid var(--yarn-slate);
-      box-shadow: 0 0 0 1px var(--yarn-slate), 5px 5px 0 #000;
-      transform: rotate(-0.5deg);
-    }
+      box-shadow: 0 0 0 1px var(--yarn-slate), 5px 5px 0 #000;    }
     .card-txns     {
       grid-column: span 3;
       border: 2px solid var(--yarn-sage);
-      box-shadow: 0 0 0 1px var(--yarn-sage), 5px 5px 0 #000;
-      transform: rotate(0.2deg);
-      align-self: stretch; display: flex; flex-direction: column;
+      box-shadow: 0 0 0 1px var(--yarn-sage), 5px 5px 0 #000;      align-self: stretch; display: flex; flex-direction: column;
     }
     .card-cats     {
       grid-column: span 3;
       border: 2px solid var(--yarn-mauve);
-      box-shadow: 0 0 0 1px var(--yarn-mauve), 5px 5px 0 #000;
-      transform: rotate(-0.3deg);
-      align-self: stretch; display: flex; flex-direction: column;
+      box-shadow: 0 0 0 1px var(--yarn-mauve), 5px 5px 0 #000;      align-self: stretch; display: flex; flex-direction: column;
     }
     .card-trend    {
       grid-column: span 4;
       border: 2px solid var(--yarn-bark);
-      box-shadow: 0 0 0 1px var(--yarn-bark), 5px 5px 0 #000;
-      transform: rotate(0.2deg);
-    }
+      box-shadow: 0 0 0 1px var(--yarn-bark), 5px 5px 0 #000;    }
     .card-estimate {
-      grid-column: span 2;
+      grid-column: span 3;
       border: 2px solid var(--yarn-rust);
-      box-shadow: 0 0 0 1px var(--yarn-rust), 5px 5px 0 #000;
-      transform: rotate(-0.4deg);
-    }
+      box-shadow: 0 0 0 1px var(--yarn-rust), 5px 5px 0 #000;    }
 
     /* ── Typography helpers ────────────────────────────────── */
     .mono    { font-family: 'DM Mono', monospace; }
@@ -600,6 +586,133 @@
     }
     .goal-type-btn.active { border-color: var(--yarn-moss); color: var(--text-primary); }
     .goal-period-btn { flex: 1; text-align: center; }
+
+    /* ── Overview grid: allow internal scroll so all cards fit ─── */
+    .dashboard-grid {
+      overflow-y: auto;
+      padding-right: 4px;
+      padding-bottom: 8px;
+      grid-template-rows: none;
+      grid-auto-rows: min-content;
+    }
+
+    /* ── Card 0 — Safe to Spend (hero) ─────────────────────────── */
+    .card-safe {
+      grid-column: span 4;
+      border: 2px solid var(--yarn-moss);
+      box-shadow: 0 0 0 1px var(--yarn-moss), 5px 5px 0 #000;    }
+    .safe-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+    .safe-amount {
+      font-family: 'DM Mono', monospace;
+      font-size: 54px;
+      font-weight: 500;
+      line-height: 1;
+      margin: 4px 0 2px;
+    }
+    .safe-amount.good { color: #5a8c48; }
+    .safe-amount.thin { color: #9a7820; }
+    .safe-amount.over { color: #b03028; }
+    .safe-tag {
+      font-family: 'Almendra SC', serif;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 0;
+      flex-shrink: 0;
+    }
+    .safe-tag.good { color: #5a8c48; border: 1px solid #3a5c28; background: rgba(58,92,40,.12); }
+    .safe-tag.thin { color: #9a7820; border: 1px solid var(--warning); background: rgba(154,128,64,.1); }
+    .safe-tag.over { color: #b03028; border: 1px solid var(--negative); background: rgba(138,32,24,.1); }
+    .safe-math {
+      display: flex; gap: 0; margin: 10px 0 8px;
+      font-family: 'DM Mono', monospace; font-size: 11px;
+    }
+    .safe-math .seg {
+      flex: 1; padding: 0 10px;
+      border-left: 1px solid rgba(255,255,255,0.06);
+    }
+    .safe-math .seg:first-child { border-left: none; padding-left: 0; }
+    .safe-math .seg-label { color: var(--text-muted); font-size: 10px; font-family: 'Almendra', serif; letter-spacing: .03em; }
+    .safe-math .seg-val { font-size: 15px; margin-top: 2px; }
+    .safe-verdict { font-size: 12px; font-family: 'Almendra', serif; line-height: 1.5; color: var(--text-muted); }
+    .safe-verdict b { font-family: 'DM Mono', monospace; }
+    .safe-edit {
+      background: none; border: none; color: var(--text-muted);
+      font-family: 'Almendra SC', serif; font-size: 9px; letter-spacing: 0.1em;
+      cursor: pointer; padding: 0; text-transform: uppercase;
+    }
+    .safe-edit:hover { color: var(--text-primary); }
+
+    /* ── Today vs Yesterday ────────────────────────────────────── */
+    .card-today {
+      grid-column: span 2;
+      border: 2px solid var(--yarn-rust);
+      box-shadow: 0 0 0 1px var(--yarn-rust), 5px 5px 0 #000;    }
+    .ty-row { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 0; }
+    .ty-label { font-size: 11px; color: var(--text-muted); font-family: 'Almendra', serif; }
+    .ty-amt { font-family: 'DM Mono', monospace; font-size: 22px; }
+    .ty-sub { font-size: 10px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+    .ty-divider { border-top: 1px solid rgba(255,255,255,0.06); margin: 6px 0; }
+    .ty-verdict {
+      margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.06);
+      font-size: 12px; font-family: 'Almendra', serif; line-height: 1.5;
+    }
+    .ty-verdict b { font-family: 'DM Mono', monospace; }
+
+    /* ── Bills & Rent ──────────────────────────────────────────── */
+    .card-bills {
+      grid-column: span 3;
+      border: 2px solid var(--yarn-slate);
+      box-shadow: 0 0 0 1px var(--yarn-slate), 5px 5px 0 #000;      display: flex; flex-direction: column;
+    }
+    .bill-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 12px;
+    }
+    .bill-row:last-of-type { border-bottom: none; }
+    .bill-left { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+    .bill-dot { width: 5px; height: 5px; background: var(--text-muted); flex-shrink: 0; margin-top: 5px; }
+    .bill-dot.soon { background: #9a7820; }
+    .bill-dot.paid { background: #5a8c48; }
+    .bill-dot.over { background: #b03028; }
+    .bill-name { font-family: 'DM Mono', monospace; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bill-when { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+    .bill-when.paid { color: #5a8c48; }
+    .bill-amt { font-family: 'DM Mono', monospace; font-size: 12px; flex-shrink: 0; padding-left: 8px; }
+    .bill-amt.paid { color: var(--text-muted); text-decoration: line-through; }
+    .bills-foot {
+      margin-top: auto; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; color: var(--text-muted);
+    }
+    .bills-foot .mono { font-size: 12px; color: var(--text-primary); }
+
+    /* ── Cushion ───────────────────────────────────────────────── */
+    .card-cushion {
+      grid-column: span 3;
+      border: 2px solid var(--yarn-clay);
+      box-shadow: 0 0 0 1px var(--yarn-clay), 5px 5px 0 #000;    }
+    .cushion-amount {
+      font-family: 'DM Mono', monospace; font-size: 30px; font-weight: 500;
+      color: #5a8c48; line-height: 1.1; margin: 2px 0;
+    }
+    .cushion-target { font-size: 11px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+    .cushion-track { height: 7px; background: rgba(255,255,255,0.04); margin: 10px 0 6px; overflow: hidden; }
+    .cushion-fill { height: 100%; background: var(--yarn-clay); }
+    .cushion-note { font-size: 11px; font-family: 'Almendra', serif; color: var(--text-muted); line-height: 1.5; }
+    .cushion-note b { font-family: 'DM Mono', monospace; color: var(--text-primary); }
+
+    /* ── Small settings/bill inputs ────────────────────────────── */
+    .mini-input {
+      background: var(--bg); border: 1px solid #1e1820; border-radius: 0;
+      padding: 7px 10px; font-family: 'DM Mono', monospace; font-size: 13px;
+      color: var(--text-primary); outline: none; width: 100%;
+    }
+    .mini-label { font-family: 'Almendra SC', serif; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px; display: block; }
+    .bill-edit-row { display: grid; grid-template-columns: 1fr 90px 70px 28px; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .bill-del { background: none; border: none; color: var(--text-muted); font-size: 16px; cursor: pointer; line-height: 1; }
+    .bill-del:hover { color: #b03028; }
   </style>
 </head>
 <body>
@@ -627,33 +740,47 @@
   <div class="tab-panel active" id="tab-overview">
     <div class="dashboard-grid">
 
-      <!-- Card 1 — Balance + This Week -->
+      <!-- Card 0 — Safe to Spend Today (hero) -->
+      <div class="card card-safe">
+        <div class="safe-top">
+          <div class="card-title" style="margin-bottom:0;">Safe to Spend Today</div>
+          <button class="safe-edit" id="safe-edit-btn">⚙ income / cushion</button>
+        </div>
+        <hr class="card-divider">
+        <div class="safe-top">
+          <div class="safe-amount good" id="safe-amount">—</div>
+          <span class="safe-tag good" id="safe-tag">—</span>
+        </div>
+        <div class="safe-math" id="safe-math"></div>
+        <div class="safe-verdict" id="safe-verdict"></div>
+      </div>
+
+      <!-- Card 0b — Today vs Yesterday -->
+      <div class="card card-today">
+        <div class="card-title">Today vs Yesterday</div>
+        <hr class="card-divider">
+        <div class="ty-row">
+          <span class="ty-label">Spent today</span>
+          <span class="ty-amt neg" id="ty-today">—</span>
+        </div>
+        <div class="ty-sub" id="ty-today-sub" style="text-align:right;"></div>
+        <div class="ty-divider"></div>
+        <div class="ty-row">
+          <span class="ty-label">Spent yesterday</span>
+          <span class="ty-amt neg" id="ty-yest">—</span>
+        </div>
+        <div class="ty-sub" id="ty-yest-sub" style="text-align:right;"></div>
+        <div class="ty-verdict" id="ty-verdict"></div>
+      </div>
+
+      <!-- Card 1 — Balance -->
       <div class="card card-balance">
         <div class="card-title">Account Balance</div>
         <hr class="card-divider">
-        <div class="balance-body">
-          <div class="balance-left">
-            <div class="balance-amount" id="balance-amount">—</div>
-            <div class="balance-sub" id="balance-name">—</div>
-            <div class="sparkline-wrap">
-              <canvas class="sparkline" id="sparkline"></canvas>
-            </div>
-          </div>
-          <div class="balance-right">
-            <div class="week-mini">
-              <div>
-                <div class="week-stat-label">Spent</div>
-                <div class="week-stat-amount neg" id="week-spent">—</div>
-                <div class="week-stat-count" id="week-spent-ct">—</div>
-              </div>
-              <div>
-                <div class="week-stat-label">Received</div>
-                <div class="week-stat-amount pos" id="week-recv">—</div>
-                <div class="week-stat-count" id="week-recv-ct">—</div>
-              </div>
-            </div>
-            <div class="week-range-label">this week</div>
-          </div>
+        <div class="balance-amount" id="balance-amount">—</div>
+        <div class="balance-sub" id="balance-name">—</div>
+        <div class="sparkline-wrap">
+          <canvas class="sparkline" id="sparkline"></canvas>
         </div>
         <div class="balance-footer">
           <span class="balance-sub" id="last-synced">—</span>
@@ -661,49 +788,28 @@
         </div>
       </div>
 
-      <!-- Card 2 — Upcoming -->
-      <div class="card card-upcoming">
-        <div class="card-title">Upcoming Payments</div>
-        <hr class="card-divider">
-        <div id="upcoming-list"><span class="empty">Detecting...</span></div>
-        <div class="upcoming-total" id="upcoming-total"></div>
-      </div>
-
-      <!-- Card 3 — Money Saved -->
-      <div class="card card-saved">
-        <div class="card-title">Money Saved</div>
-        <hr class="card-divider">
-        <div class="saved-amount" id="saved-amount">—</div>
-        <div class="saved-sub" id="saved-sub">—</div>
-        <div class="saved-detail" id="saved-detail"></div>
-      </div>
-
-      <!-- Card 4 — Transactions -->
-      <div class="card card-txns">
-        <div class="card-title">Transactions</div>
-        <hr class="card-divider">
-        <div class="txn-inner-tabs">
-          <button class="txn-inner-tab active" data-month="0">This Month</button>
-          <button class="txn-inner-tab" data-month="1">Last Month</button>
+      <!-- Card 2 — Bills & Rent -->
+      <div class="card card-bills">
+        <div class="safe-top">
+          <div class="card-title" style="margin-bottom:0;">Bills &amp; Rent</div>
+          <button class="safe-edit" id="bills-edit-btn">✎ edit bills</button>
         </div>
-        <input class="txn-search" id="card-txn-search" placeholder="Search..." type="text">
-        <div class="txn-list" id="card-txn-list"></div>
+        <hr class="card-divider">
+        <div id="bills-list" style="flex:1;"><span class="empty">No bills pinned</span></div>
+        <div class="bills-foot" id="bills-foot"></div>
       </div>
 
-      <!-- Card 5 — Categories -->
-      <div class="card card-cats">
-        <div class="card-title">Spending by Category</div>
-        <hr class="card-divider">
-        <div id="cats-list"></div>
-      </div>
-
-      <!-- Card 6 — Trend -->
-      <div class="card card-trend">
-        <div class="card-title">Monthly Trend</div>
-        <hr class="card-divider">
-        <div class="trend-wrap">
-          <canvas id="trend-chart"></canvas>
+      <!-- Card 3 — Cushion -->
+      <div class="card card-cushion">
+        <div class="safe-top">
+          <div class="card-title" style="margin-bottom:0;">Cushion</div>
+          <button class="safe-edit" id="cushion-edit-btn">⚙ target</button>
         </div>
+        <hr class="card-divider">
+        <div class="cushion-amount" id="cushion-amount">—</div>
+        <div class="cushion-target" id="cushion-target">—</div>
+        <div class="cushion-track"><div class="cushion-fill" id="cushion-fill" style="width:0;"></div></div>
+        <div class="cushion-note" id="cushion-note"></div>
       </div>
 
       <!-- Card 7 — Estimate -->
@@ -870,6 +976,53 @@
   </div>
 </div>
 
+<!-- Bills Editor Modal -->
+<div id="bills-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.72); z-index:2000; align-items:center; justify-content:center;">
+  <div style="background:var(--surface); border:2px solid var(--yarn-slate); box-shadow:0 0 0 1px var(--yarn-slate), 6px 6px 0 #000; border-radius:0; padding:30px 34px; min-width:480px; max-width:540px;">
+    <div class="card-title" style="font-size:12px; margin-bottom:4px;">Bills &amp; Rent</div>
+    <div style="font-size:11px; color:var(--text-muted); font-family:'Almendra',serif; margin-bottom:16px;">Pin each recurring bill: what it's called, how much, and the day of the month it's due. These drive your Safe-to-Spend number.</div>
+    <div style="display:grid; grid-template-columns:1fr 90px 70px 28px; gap:8px; margin-bottom:6px;">
+      <span class="mini-label" style="margin:0;">Name</span>
+      <span class="mini-label" style="margin:0;">Amount</span>
+      <span class="mini-label" style="margin:0;">Due day</span>
+      <span></span>
+    </div>
+    <div id="bills-edit-list"></div>
+    <button id="bill-add-row" style="margin-top:6px; background:transparent; color:var(--text-primary); border:1px solid var(--yarn-slate); border-radius:0; padding:7px 16px; font-family:'Almendra SC',serif; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer;">＋ Add Bill</button>
+    <div style="font-size:10px; color:var(--text-muted); font-family:'Almendra',serif; margin:14px 0 18px; line-height:1.5;">A bill counts as <b>paid this month</b> when a transaction whose name contains the bill's name shows up. Tip: keep names short (e.g. "Flex", "Spotify") so they match.</div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button id="bills-save" style="background:transparent; color:var(--text-primary); border:2px solid var(--yarn-slate); box-shadow:0 0 0 1px var(--yarn-slate); border-radius:0; padding:8px 20px; font-family:'Almendra SC',serif; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; cursor:pointer;">Save Bills</button>
+      <button id="bills-cancel" style="background:none; border:none; font-family:'Almendra SC',serif; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); cursor:pointer;">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Settings Modal (income / cushion / savings target) -->
+<div id="settings-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.72); z-index:2000; align-items:center; justify-content:center;">
+  <div style="background:var(--surface); border:2px solid var(--yarn-moss); box-shadow:0 0 0 1px var(--yarn-moss), 6px 6px 0 #000; border-radius:0; padding:30px 34px; min-width:360px;">
+    <div class="card-title" style="font-size:12px; margin-bottom:16px;">Income &amp; Cushion</div>
+    <div style="margin-bottom:14px;">
+      <label class="mini-label">Expected income per day</label>
+      <input id="set-income" type="number" min="0" step="1" class="mini-input">
+      <div style="font-size:10px; color:var(--text-muted); font-family:'Almendra',serif; margin-top:4px;">Your reliable daily take-home (DailyPay etc.). Used to project income for the rest of the month.</div>
+    </div>
+    <div style="margin-bottom:14px;">
+      <label class="mini-label">Cushion to keep untouched</label>
+      <input id="set-cushion" type="number" min="0" step="10" class="mini-input">
+      <div style="font-size:10px; color:var(--text-muted); font-family:'Almendra',serif; margin-top:4px;">Safe-to-Spend never dips into this. A floor that keeps you out of overdraft.</div>
+    </div>
+    <div style="margin-bottom:20px;">
+      <label class="mini-label">Savings cushion target</label>
+      <input id="set-savings" type="number" min="0" step="50" class="mini-input">
+      <div style="font-size:10px; color:var(--text-muted); font-family:'Almendra',serif; margin-top:4px;">The buffer you're building toward, shown on the Cushion card.</div>
+    </div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button id="settings-save" style="background:transparent; color:var(--text-primary); border:2px solid var(--yarn-moss); box-shadow:0 0 0 1px var(--yarn-moss); border-radius:0; padding:8px 20px; font-family:'Almendra SC',serif; font-size:10px; letter-spacing:0.14em; text-transform:uppercase; cursor:pointer;">Save</button>
+      <button id="settings-cancel" style="background:none; border:none; font-family:'Almendra SC',serif; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); cursor:pointer;">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <script>
   const API = 'http://localhost:3001/api';
   let allTxns = [];
@@ -972,7 +1125,8 @@
 
   function renderBalance(accounts) {
     if (!accounts?.length) return;
-    const a = accounts[0];
+    allAccounts = accounts;
+    const a = checkingAcct();
     const bal = a.balances.available ?? a.balances.current ?? 0;
     document.getElementById('balance-amount').textContent = fmt(bal);
     document.getElementById('balance-name').textContent =
@@ -1070,6 +1224,7 @@
   let cardTxnFilter = '';
 
   function renderCardTxns() {
+    if (!document.getElementById('card-txn-list')) return; // card removed from overview
     const start = monthStart(cardTxnMonth);
     const end   = monthEnd(cardTxnMonth);
     const f = cardTxnFilter.toLowerCase();
@@ -1104,6 +1259,7 @@
   }
 
   function renderCategories(txns) {
+    if (!document.getElementById('cats-list')) return; // card removed from overview
     const start = monthStart(0);
     const cats  = {};
     txns.filter(t => txnDate(t) >= start && t.amount > 0).forEach(t => {
@@ -1130,6 +1286,7 @@
   }
 
   function renderTrend(txns) {
+    if (!document.getElementById('trend-chart')) return; // card removed from overview
     const months = Array.from({length: 6}, (_, i) => {
       const offset = 5 - i;
       const start  = monthStart(offset);
@@ -1307,7 +1464,7 @@
           : `Due ${fmtDate(next)}`;
         const rot = i % 2 === 0 ? '-0.3deg' : '0.3deg';
 
-        return `<div class="sub-card" style="border: 4px solid var(${yarns[i % yarns.length]}); transform: rotate(${rot}); position:relative;">
+        return `<div class="sub-card" style="border: 4px solid var(${yarns[i % yarns.length]}); position:relative;">
           <button onclick="deleteSub(${s.id})" style="position:absolute; top:8px; right:8px; background:none; border:none; color:var(--text-muted); font-size:14px; cursor:pointer; line-height:1;">×</button>
           <span class="sub-badge ${badgeCls}">${badgeTxt}</span>
           <div class="sub-merchant">${s.merchant}</div>
@@ -1367,7 +1524,7 @@
 
     grid.innerHTML = freq.map((f, i) => {
       const rot = i % 2 === 0 ? '0.4deg' : '-0.3deg';
-      return `<div class="sub-card" style="border: 4px solid var(${yarns[i % yarns.length]}); transform: rotate(${rot});">
+      return `<div class="sub-card" style="border: 4px solid var(${yarns[i % yarns.length]});">
         <div class="sub-merchant">${f.merchant}</div>
         <div class="sub-amount" style="font-size:22px;">${fmt(f.avgWeekly)}<span style="font-size:12px; color:var(--text-muted); font-weight:400;">/wk</span></div>
         <div class="sub-meta">
@@ -1471,7 +1628,7 @@
       const prevLabel = g.period === 'weekly' ? 'last week' : g.period === 'monthly' ? 'last month' : 'last year';
       const curLabel  = g.period === 'weekly' ? 'this week' : g.period === 'monthly' ? 'this month' : 'this year';
 
-      return `<div class="goal-card" style="border:4px solid var(${yarn}); transform:rotate(${rot});">
+      return `<div class="goal-card" style="border:4px solid var(${yarn});">
         <button onclick="deleteGoal(${g.id})" style="position:absolute;top:8px;right:8px;background:none;border:none;color:var(--text-muted);font-size:14px;cursor:pointer;line-height:1;">×</button>
         <div style="font-family:'DM Mono',monospace;font-size:13px;font-weight:500;margin-bottom:2px;padding-right:18px;">${g.label}</div>
         <div style="font-size:10px;color:var(--text-muted);font-family:'Crimson Pro',serif;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;">${g.period} · ${g.targetType}</div>
@@ -1539,18 +1696,268 @@
     return (t.personal_finance_category?.primary || 'OTHER').replace(/_/g, ' ');
   }
 
+  // ── Accounts ─────────────────────────────────────────────────
+  let allAccounts = [];
+  function checkingAcct() {
+    return allAccounts.find(a => /checking/i.test((a.name || a.official_name || ''))) || allAccounts[0];
+  }
+  function savingsAcct() {
+    return allAccounts.find(a => /saving/i.test((a.name || a.official_name || '')));
+  }
+  function spendableBalance() {
+    const a = checkingAcct();
+    if (!a) return 0;
+    return a.balances.available ?? a.balances.current ?? 0;
+  }
+  function savingsBalance() {
+    const a = savingsAcct();
+    if (!a) return 0;
+    return a.balances.available ?? a.balances.current ?? 0;
+  }
+
+  // ── Settings (income / cushion / savings target) ─────────────
+  const SETTINGS_KEY = 'budget_settings';
+
+  function estimateDailyIncome(txns) {
+    const today = new Date(); today.setHours(0,0,0,0);
+    const cutoff = new Date(today); cutoff.setDate(cutoff.getDate() - 30);
+    const incomeCats = new Set(['LOAN_DISBURSEMENTS', 'INCOME']);
+    const got = txns.filter(t => t.amount < 0 && txnDate(t) >= cutoff &&
+      incomeCats.has(t.personal_finance_category?.primary));
+    const sum = got.reduce((s, t) => s + Math.abs(t.amount), 0);
+    return sum / 30;
+  }
+
+  function defaultSettings() {
+    const est = Math.round(estimateDailyIncome(allTxns));
+    return { dailyIncome: est > 0 ? est : 85, cushion: 50, savingsTarget: 500 };
+  }
+  function loadSettings() {
+    let s = null;
+    try { s = JSON.parse(localStorage.getItem(SETTINGS_KEY)); } catch { s = null; }
+    return { ...defaultSettings(), ...(s || {}) };
+  }
+  function saveSettings(s) { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); }
+
+  // ── Bills (pinned, manual) ───────────────────────────────────
+  const BILLS_KEY = 'budget_bills';
+  function loadBills() { try { return JSON.parse(localStorage.getItem(BILLS_KEY) || 'null'); } catch { return null; } }
+  function saveBills(b) { localStorage.setItem(BILLS_KEY, JSON.stringify(b)); }
+
+  function seedBillsIfNeeded() {
+    if (loadBills() !== null) return; // already initialised (even an empty array counts)
+    saveBills([
+      { id: 1, name: 'Flex rent (1st)', amount: 695, dueDay: 1,  category: 'RENT' },
+      { id: 2, name: 'Flex rent (2nd)', amount: 512, dueDay: 17, category: 'RENT' },
+      { id: 3, name: 'Flex membership', amount: 7.99, dueDay: 15, category: 'BANK FEES' },
+    ]);
+  }
+
+  const BILL_STOP = new Set(['rent','bill','bills','the','and','for','payment','monthly','first','second','auto','1st','2nd','3rd']);
+  function billTokens(bill) {
+    return normName(bill.name).split(' ').filter(w => w.length >= 4 && !BILL_STOP.has(w));
+  }
+  function billMatchesTxn(bill, t) {
+    if (t.amount <= 0) return false;
+    const hay = normName((t.merchant_name || '') + ' ' + (t.name || ''));
+    const toks = billTokens(bill);
+    if (!toks.length) return hay.includes(normName(bill.name));
+    return toks.some(tok => hay.includes(tok));
+  }
+
+  // Reconcile bills against this month's transactions (greedy, one txn per bill)
+  function billsStatus(bills, txns) {
+    const start = monthStart(0), end = monthEnd(0);
+    const monthTxns = txns
+      .filter(t => { const d = txnDate(t); return d >= start && d <= end && t.amount > 0; })
+      .sort((a, b) => a.date.localeCompare(b.date));
+    const consumed = new Set();
+    const today = new Date(); today.setHours(0,0,0,0);
+    const todayDay = today.getDate();
+
+    return bills.map(b => {
+      let paidTxn = null;
+      for (const t of monthTxns) {
+        if (consumed.has(t.transaction_id)) continue;
+        if (billMatchesTxn(b, t)) { paidTxn = t; consumed.add(t.transaction_id); break; }
+      }
+      const dueDay = Math.min(28, Math.max(1, parseInt(b.dueDay, 10) || 1));
+      return { ...b, dueDay, paid: !!paidTxn, paidTxn, daysUntil: dueDay - todayDay };
+    });
+  }
+
+  // ── Safe to Spend Today ──────────────────────────────────────
+  function safeToSpend(txns) {
+    const s = loadSettings();
+    const bills = loadBills() || [];
+    const today = new Date(); today.setHours(0,0,0,0);
+    const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+    const daysLeft = daysInMonth - today.getDate() + 1; // includes today
+
+    const balance = spendableBalance();
+    const expectedIncome = s.dailyIncome * daysLeft;
+    const status = billsStatus(bills, txns);
+    const billsRemaining = status.filter(b => !b.paid).reduce((sum, b) => sum + (parseFloat(b.amount) || 0), 0);
+    const cushion = parseFloat(s.cushion) || 0;
+    const pool = balance + expectedIncome - billsRemaining - cushion;
+    const safeToday = pool > 0 ? pool / daysLeft : 0;
+    return { balance, expectedIncome, billsRemaining, cushion, pool, daysLeft, safeToday, dailyIncome: s.dailyIncome };
+  }
+
+  function renderSafeToSpend() {
+    const r = safeToSpend(allTxns);
+    const amtEl = document.getElementById('safe-amount');
+    const tagEl = document.getElementById('safe-tag');
+    const state = r.pool <= 0 ? 'over' : (r.safeToday < 15 ? 'thin' : 'good');
+    const tagTxt = state === 'over' ? 'Shortfall' : state === 'thin' ? 'Tight' : 'On track';
+
+    amtEl.className = 'safe-amount ' + state;
+    amtEl.textContent = state === 'over' ? '$0' : fmt(r.safeToday);
+    tagEl.className = 'safe-tag ' + state;
+    tagEl.textContent = tagTxt;
+
+    document.getElementById('safe-math').innerHTML = `
+      <div class="seg"><div class="seg-label">Balance</div><div class="seg-val">${fmt(r.balance)}</div></div>
+      <div class="seg"><div class="seg-label">+ Income · ${r.daysLeft}d</div><div class="seg-val pos">${fmt(r.expectedIncome)}</div></div>
+      <div class="seg"><div class="seg-label">− Bills left</div><div class="seg-val neg">${fmt(r.billsRemaining)}</div></div>
+      <div class="seg"><div class="seg-label">− Cushion</div><div class="seg-val">${fmt(r.cushion)}</div></div>`;
+
+    const v = document.getElementById('safe-verdict');
+    if (state === 'over') {
+      v.innerHTML = `You're <b class="neg">${fmt(Math.abs(r.pool))}</b> short of covering this month's bills from your balance plus projected income. Skip extras until more pay lands.`;
+    } else {
+      const coffee = r.safeToday >= 20
+        ? 'a coffee <i>and</i> lunch out is fine today.'
+        : r.safeToday >= 8
+        ? 'enough for a coffee — go easy on lunch out.'
+        : 'barely room for a coffee today.';
+      v.innerHTML = `<b>${fmt(r.pool)}</b> free across the next <b>${r.daysLeft}</b> days — ${coffee}`;
+    }
+  }
+
+  // ── Today vs Yesterday (everyday spend) ──────────────────────
+  const EVERYDAY_CATS = new Set(['FOOD_AND_DRINK','GENERAL_MERCHANDISE','ENTERTAINMENT',
+    'PERSONAL_CARE','GENERAL_SERVICES','TRANSPORTATION','TRAVEL']);
+  function isEveryday(t) { return t.amount > 0 && EVERYDAY_CATS.has(t.personal_finance_category?.primary); }
+  function isFood(t) { return t.amount > 0 && t.personal_finance_category?.primary === 'FOOD_AND_DRINK'; }
+
+  function daySummary(dateStr, txns) {
+    const day = txns.filter(t => t.date === dateStr);
+    const everyday = day.filter(isEveryday);
+    const food = day.filter(isFood);
+    return {
+      total: everyday.reduce((s, t) => s + t.amount, 0),
+      food:  food.reduce((s, t) => s + t.amount, 0),
+      foodCount: food.length,
+    };
+  }
+
+  function renderTodayYesterday(txns) {
+    const today = new Date(); today.setHours(0,0,0,0);
+    const yest = new Date(today); yest.setDate(yest.getDate() - 1);
+    const t = daySummary(toDateStr(today), txns);
+    const y = daySummary(toDateStr(yest), txns);
+
+    document.getElementById('ty-today').textContent = t.total > 0 ? fmt(t.total) : '$0.00';
+    document.getElementById('ty-yest').textContent  = y.total > 0 ? fmt(y.total) : '$0.00';
+    document.getElementById('ty-today-sub').textContent = t.food > 0 ? `incl ${fmt(t.food)} food · ${t.foodCount} stop${t.foodCount!==1?'s':''}` : '';
+    document.getElementById('ty-yest-sub').textContent  = y.food > 0 ? `incl ${fmt(y.food)} food · ${y.foodCount} stop${y.foodCount!==1?'s':''}` : '';
+
+    const safe = safeToSpend(txns).safeToday;
+    const v = document.getElementById('ty-verdict');
+    if (y.total > 0) {
+      const can = y.total <= safe;
+      const over = y.total - safe;
+      v.innerHTML = `You spent <b>${fmt(y.total)}</b> yesterday. Today's safe number is <b>${fmt(safe)}</b> — ` +
+        (can ? `<span class="pos">you could do that again.</span>` : `repeating it would be <span class="neg">${fmt(over)} over.</span>`);
+    } else {
+      v.innerHTML = `Nothing logged yesterday. Today's safe number is <b>${fmt(safe)}</b>.`;
+    }
+  }
+
+  // ── Bills & Rent card ────────────────────────────────────────
+  function ord(n) { const s = ['th','st','nd','rd'], v = n % 100; return n + (s[(v-20)%10] || s[v] || s[0]); }
+
+  function renderBills(txns) {
+    const bills = loadBills() || [];
+    const list = document.getElementById('bills-list');
+    const foot = document.getElementById('bills-foot');
+    if (!bills.length) {
+      list.innerHTML = '<span class="empty">No bills pinned — click ✎ edit bills</span>';
+      foot.innerHTML = '';
+      return;
+    }
+    const status = billsStatus(bills, txns)
+      .sort((a, b) => (a.paid - b.paid) || (a.dueDay - b.dueDay));
+
+    list.innerHTML = status.map(b => {
+      let dotCls = '', when = '', whenCls = '';
+      if (b.paid) {
+        dotCls = 'paid'; whenCls = 'paid';
+        when = `paid ${fmtDate(b.paidTxn.date)}`;
+      } else if (b.daysUntil < 0) {
+        dotCls = 'over'; when = `overdue · ${ord(b.dueDay)}`;
+      } else if (b.daysUntil === 0) {
+        dotCls = 'soon'; when = 'due today';
+      } else if (b.daysUntil <= 7) {
+        dotCls = 'soon'; when = `due ${ord(b.dueDay)} · in ${b.daysUntil}d`;
+      } else {
+        when = `due ${ord(b.dueDay)}`;
+      }
+      return `<div class="bill-row">
+        <div class="bill-left">
+          <div class="bill-dot ${dotCls}"></div>
+          <div>
+            <div class="bill-name">${b.name}</div>
+            <div class="bill-when ${whenCls}">${when}</div>
+          </div>
+        </div>
+        <span class="bill-amt ${b.paid ? 'paid' : ''}">${fmt(parseFloat(b.amount) || 0)}</span>
+      </div>`;
+    }).join('');
+
+    const monthly = bills.reduce((s, b) => s + (parseFloat(b.amount) || 0), 0);
+    const unpaid  = status.filter(b => !b.paid).reduce((s, b) => s + (parseFloat(b.amount) || 0), 0);
+    foot.innerHTML = `<span>${fmt(monthly)}/mo total</span><span class="mono">${fmt(unpaid)} left</span>`;
+  }
+
+  // ── Cushion card ─────────────────────────────────────────────
+  function renderCushion() {
+    const s = loadSettings();
+    const bal = savingsBalance();
+    const target = parseFloat(s.savingsTarget) || 0;
+    document.getElementById('cushion-amount').textContent = fmt(bal);
+    document.getElementById('cushion-target').textContent = target > 0 ? `of ${fmt(target)} target` : 'no target set';
+    const pct = target > 0 ? Math.min(100, bal / target * 100) : 0;
+    document.getElementById('cushion-fill').style.width = pct + '%';
+    const note = document.getElementById('cushion-note');
+    if (target <= 0) {
+      note.innerHTML = 'Set a target to track your buffer.';
+    } else if (bal >= target) {
+      note.innerHTML = `<span class="pos">Target reached</span> — that's a real cushion. Consider raising it.`;
+    } else {
+      const gap = target - bal;
+      const weeks = Math.ceil(gap / 20);
+      note.innerHTML = `<b>${fmt(gap)}</b> to go. At <b>$20</b>/wk you'd get there in ~<b>${weeks}</b> weeks.`;
+    }
+  }
+
+  function refreshDerived() {
+    renderSafeToSpend();
+    renderTodayYesterday(allTxns);
+    renderBills(allTxns);
+    renderCushion();
+  }
+
   function renderAll(data) {
     allTxns   = data.transactions || [];
     recurring = detectRecurring(allTxns);
+    if (data.accounts) allAccounts = data.accounts;
+    seedBillsIfNeeded();
 
     if (data.accounts) renderBalance(data.accounts);
     renderLastSynced(data.lastSynced);
-    renderWeek(allTxns);
-    renderUpcoming(recurring);
-    renderSavings(allTxns);
-    renderCardTxns();
-    renderCategories(allTxns);
-    renderTrend(allTxns);
+    refreshDerived();
     renderEstimate(allTxns, recurring);
     renderPageTxns('');
     renderSubs();
@@ -1569,7 +1976,7 @@
   async function getBalance() {
     try {
       const { accounts } = await (await fetch(`${API}/balance`)).json();
-      if (accounts) renderBalance(accounts);
+      if (accounts) { renderBalance(accounts); refreshDerived(); }
     } catch { /* offline — cached balance shown */ }
   }
 
@@ -1626,20 +2033,6 @@
     });
   });
 
-  document.querySelectorAll('.txn-inner-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.txn-inner-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      cardTxnMonth = parseInt(tab.dataset.month, 10);
-      renderCardTxns();
-    });
-  });
-
-  document.getElementById('card-txn-search').addEventListener('input', e => {
-    cardTxnFilter = e.target.value;
-    renderCardTxns();
-  });
-
   document.getElementById('page-txn-search').addEventListener('input', e => {
     renderPageTxns(e.target.value);
   });
@@ -1669,6 +2062,8 @@
       document.getElementById('rename-modal').style.display = 'none';
       document.getElementById('cat-modal').style.display = 'none';
       document.getElementById('goal-modal').style.display = 'none';
+      document.getElementById('bills-modal').style.display = 'none';
+      document.getElementById('settings-modal').style.display = 'none';
     }
   });
 
@@ -1913,6 +2308,70 @@
       document.getElementById('setup-err').textContent =
         'Could not connect to backend. Is the server running?';
     }
+  });
+
+  // ── Settings Modal (income / cushion / savings target) ───────
+  const settingsModal = document.getElementById('settings-modal');
+  function openSettings() {
+    const s = loadSettings();
+    document.getElementById('set-income').value  = Math.round(s.dailyIncome);
+    document.getElementById('set-cushion').value = s.cushion;
+    document.getElementById('set-savings').value = s.savingsTarget;
+    settingsModal.style.display = 'flex';
+  }
+  document.getElementById('safe-edit-btn').addEventListener('click', openSettings);
+  document.getElementById('cushion-edit-btn').addEventListener('click', openSettings);
+  document.getElementById('settings-cancel').addEventListener('click', () => { settingsModal.style.display = 'none'; });
+  settingsModal.addEventListener('click', e => { if (e.target === settingsModal) settingsModal.style.display = 'none'; });
+  document.getElementById('settings-save').addEventListener('click', () => {
+    const cur = loadSettings();
+    const income  = parseFloat(document.getElementById('set-income').value);
+    const cushion = parseFloat(document.getElementById('set-cushion').value);
+    const savings = parseFloat(document.getElementById('set-savings').value);
+    saveSettings({
+      dailyIncome:  !isNaN(income)  && income  >= 0 ? income  : cur.dailyIncome,
+      cushion:      !isNaN(cushion) && cushion >= 0 ? cushion : cur.cushion,
+      savingsTarget:!isNaN(savings) && savings >= 0 ? savings : cur.savingsTarget,
+    });
+    settingsModal.style.display = 'none';
+    refreshDerived();
+  });
+
+  // ── Bills Editor Modal ───────────────────────────────────────
+  const billsModal = document.getElementById('bills-modal');
+  function addBillRow(b) {
+    const div = document.createElement('div');
+    div.className = 'bill-edit-row';
+    div.innerHTML =
+      `<input class="mini-input be-name" placeholder="e.g. Flex rent" value="${(b?.name || '').replace(/"/g,'&quot;')}">
+       <input class="mini-input be-amt" type="number" min="0" step="0.01" placeholder="0.00" value="${b?.amount ?? ''}">
+       <input class="mini-input be-day" type="number" min="1" max="28" placeholder="1" value="${b?.dueDay ?? ''}">
+       <button class="bill-del" title="Remove">×</button>`;
+    div.querySelector('.bill-del').addEventListener('click', () => div.remove());
+    document.getElementById('bills-edit-list').appendChild(div);
+  }
+  function openBillsModal() {
+    const list = document.getElementById('bills-edit-list');
+    list.innerHTML = '';
+    const bills = loadBills() || [];
+    if (!bills.length) addBillRow();
+    else bills.forEach(addBillRow);
+    billsModal.style.display = 'flex';
+  }
+  document.getElementById('bills-edit-btn').addEventListener('click', openBillsModal);
+  document.getElementById('bill-add-row').addEventListener('click', () => addBillRow());
+  document.getElementById('bills-cancel').addEventListener('click', () => { billsModal.style.display = 'none'; });
+  billsModal.addEventListener('click', e => { if (e.target === billsModal) billsModal.style.display = 'none'; });
+  document.getElementById('bills-save').addEventListener('click', () => {
+    const rows = [...document.querySelectorAll('#bills-edit-list .bill-edit-row')].map((r, i) => ({
+      id: Date.now() + i,
+      name: r.querySelector('.be-name').value.trim(),
+      amount: parseFloat(r.querySelector('.be-amt').value) || 0,
+      dueDay: parseInt(r.querySelector('.be-day').value, 10) || 1,
+    })).filter(b => b.name && b.amount > 0);
+    saveBills(rows);
+    billsModal.style.display = 'none';
+    refreshDerived();
   });
 
   init();
